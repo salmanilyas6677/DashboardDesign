@@ -1,0 +1,6 @@
+﻿@{
+    // Agar request AJAX se aa rahi hai (sidebar ke ajax-link click se)
+    // to Layout = null (sirf partial content bhejo, dobara sidebar/header mat bhejo)
+    // Warna normal full page load (URL direct type / refresh) par poora _Layout use hoga
+    Layout = Context.Request.Headers["X-Requested-With"] == "XMLHttpRequest" ? null : "_Layout";
+}

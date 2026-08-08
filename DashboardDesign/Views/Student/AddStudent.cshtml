@@ -1,0 +1,1523 @@
+﻿@model DashboardDesign.Models.AddStudentModel
+
+@{
+    ViewData["Title"] = "Add Student";
+}
+
+<style>
+    /* ============================================= */
+    /* THEME - SAME AS YOUR EXISTING CSS */
+    /* ============================================= */
+    :root {
+        --primary-color: #4f46e5;
+        --primary-light: #818cf8;
+        --primary-dark: #3730a3;
+        --primary-bg: #eef2ff;
+        --success-color: #22c55e;
+        --danger-color: #ef4444;
+        --warning-color: #f59e0b;
+        --info-color: #3b82f6;
+        --gray-50: #f8fafc;
+        --gray-100: #f1f5f9;
+        --gray-200: #e2e8f0;
+        --gray-300: #cbd5e1;
+        --gray-400: #94a3b8;
+        --gray-500: #64748b;
+        --gray-600: #475569;
+        --gray-700: #334155;
+        --gray-800: #1e293b;
+        --gray-900: #0f172a;
+        --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+        --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+        --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+        --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+        --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+        --radius: 12px;
+        --radius-sm: 8px;
+        --radius-lg: 16px;
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ============================================= */
+    /* PAGE HEADER */
+    /* ============================================= */
+    .page-header {
+        background: white;
+        padding: 20px 32px;
+        border-bottom: 1px solid var(--gray-200);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+        .page-header .page-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin: 0;
+        }
+
+            .page-header .page-title i {
+                color: var(--primary-color);
+                margin-right: 10px;
+            }
+
+        .page-header .page-subtitle {
+            font-size: 14px;
+            color: var(--gray-500);
+            margin: 0;
+            font-weight: 400;
+        }
+
+        .page-header .filter-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+            .page-header .filter-actions .btn {
+                border-radius: var(--radius-sm);
+                font-weight: 500;
+                font-size: 12px;
+                padding: 6px 16px;
+                border: 1px solid var(--gray-200);
+                background: white;
+                color: var(--gray-600);
+                transition: var(--transition);
+            }
+
+                .page-header .filter-actions .btn:hover {
+                    background: var(--primary-bg);
+                    border-color: var(--primary-color);
+                    color: var(--primary-color);
+                }
+
+                .page-header .filter-actions .btn.active {
+                    background: var(--primary-color);
+                    color: white;
+                    border-color: var(--primary-color);
+                }
+
+    /* ============================================= */
+    /* CONTENT WRAPPER */
+    /* ============================================= */
+    .content-wrapper {
+        padding: 24px 32px;
+        max-width: 1400px;
+        margin: 0 auto;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* ============================================= */
+    /* FORM CARD */
+    /* ============================================= */
+    .form-card {
+        background: white;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--gray-200);
+        overflow: hidden;
+    }
+
+        .form-card .card-header {
+            padding: 16px 24px;
+            background: var(--gray-50);
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+            .form-card .card-header h6 {
+                font-weight: 600;
+                font-size: 14px;
+                color: var(--gray-700);
+                margin: 0;
+            }
+
+                .form-card .card-header h6 i {
+                    color: var(--primary-color);
+                    margin-right: 8px;
+                }
+
+            .form-card .card-header .badge {
+                background: var(--primary-bg);
+                color: var(--primary-color);
+                font-weight: 500;
+                font-size: 11px;
+                padding: 4px 12px;
+                border-radius: 20px;
+            }
+
+        .form-card .card-body {
+            padding: 24px;
+        }
+
+    .section-title {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--gray-500);
+        margin-bottom: 16px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid var(--gray-200);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .section-title i {
+            color: var(--primary-color);
+            font-size: 14px;
+        }
+
+    .section-divider {
+        margin: 24px 0;
+        border: 0;
+        border-top: 1px solid var(--gray-200);
+    }
+
+    /* ============================================= */
+    /* FORM LABELS & CONTROLS */
+    /* ============================================= */
+    .form-label {
+        font-weight: 600;
+        font-size: 12px;
+        color: var(--gray-600);
+        margin-bottom: 4px;
+        display: block;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+    }
+
+    .required-field::after {
+        content: " *";
+        color: var(--danger-color);
+        font-weight: 700;
+    }
+
+    .form-control,
+    .form-select {
+        border: 1.5px solid var(--gray-200);
+        border-radius: var(--radius-sm);
+        padding: 8px 14px;
+        font-size: 13px;
+        background-color: white;
+        transition: var(--transition);
+        color: var(--gray-800);
+        width: 100%;
+        box-sizing: border-box;
+        height: 40px;
+    }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+            outline: none;
+        }
+
+        .form-control.is-valid,
+        .form-select.is-valid {
+            border-color: var(--success-color);
+        }
+
+        .form-control.is-invalid,
+        .form-select.is-invalid {
+            border-color: var(--danger-color);
+        }
+
+        .form-control::placeholder {
+            color: var(--gray-400);
+            font-size: 12px;
+        }
+
+        .form-control[readonly] {
+            background-color: var(--gray-50);
+            cursor: not-allowed;
+            color: var(--gray-600);
+        }
+
+    textarea.form-control {
+        height: auto;
+        min-height: 60px;
+        resize: vertical;
+    }
+
+    /* ============================================= */
+    /* RADIO BUTTONS */
+    /* ============================================= */
+    .form-check {
+        display: inline-flex;
+        align-items: center;
+        margin-right: 20px;
+        cursor: pointer;
+    }
+
+    .form-check-input {
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        border: 2px solid var(--gray-300);
+        border-radius: 50%;
+        margin-right: 8px;
+        transition: var(--transition);
+        cursor: pointer;
+        position: relative;
+        flex-shrink: 0;
+    }
+
+        .form-check-input:checked {
+            border-color: var(--primary-color);
+            background-color: var(--primary-color);
+        }
+
+            .form-check-input:checked::after {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 6px;
+                height: 6px;
+                background: white;
+                border-radius: 50%;
+            }
+
+        .form-check-input:focus {
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+        }
+
+    .form-check-label {
+        font-size: 13px;
+        color: var(--gray-700);
+        cursor: pointer;
+    }
+
+        .form-check-label i {
+            margin-right: 4px;
+        }
+
+    /* ============================================= */
+    /* IMAGE PREVIEW */
+    /* ============================================= */
+    .image-preview-container {
+        text-align: center;
+    }
+
+    .image-preview {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        border: 3px dashed var(--gray-300);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 12px;
+        overflow: hidden;
+        background: var(--gray-50);
+        transition: var(--transition);
+        cursor: pointer;
+    }
+
+        .image-preview:hover {
+            border-color: var(--primary-color);
+            background: var(--primary-bg);
+        }
+
+        .image-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-preview .placeholder {
+            color: var(--gray-400);
+            text-align: center;
+            font-size: 11px;
+            padding: 16px;
+        }
+
+            .image-preview .placeholder i {
+                font-size: 40px;
+                display: block;
+                margin-bottom: 6px;
+                color: var(--gray-300);
+            }
+
+    .upload-btn-wrapper {
+        position: relative;
+        overflow: hidden;
+        display: inline-block;
+    }
+
+        .upload-btn-wrapper input[type=file] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+    /* ============================================= */
+    /* BARCODE */
+    /* ============================================= */
+    .barcode-container {
+        background: var(--gray-50);
+        border: 1.5px solid var(--gray-200);
+        border-radius: var(--radius-sm);
+        padding: 16px;
+        text-align: center;
+        transition: var(--transition);
+    }
+
+        .barcode-container:hover {
+            border-color: var(--primary-color);
+        }
+
+        .barcode-container img {
+            max-width: 200px;
+            max-height: 70px;
+            margin: 4px auto;
+            background: white;
+            padding: 6px;
+            border-radius: 4px;
+        }
+
+    .barcode-text {
+        font-family: 'Courier New', monospace;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: var(--gray-800);
+        margin-top: 8px;
+        background: white;
+        padding: 2px 12px;
+        border-radius: 4px;
+        display: inline-block;
+    }
+
+    .btn-generate-barcode {
+        background: var(--gray-600);
+        color: white;
+        border: none;
+        padding: 4px 14px;
+        border-radius: 4px;
+        font-size: 11px;
+        cursor: pointer;
+        margin-top: 8px;
+        transition: var(--transition);
+    }
+
+        .btn-generate-barcode:hover {
+            background: var(--gray-700);
+        }
+
+    .field-note {
+        font-size: 11px;
+        color: var(--gray-400);
+        margin-top: 4px;
+    }
+
+        .field-note i {
+            margin-right: 4px;
+        }
+
+    .text-danger {
+        color: var(--danger-color) !important;
+        font-size: 11px;
+        margin-top: 3px;
+        display: block;
+    }
+
+    /* ============================================= */
+    /* FEE STATUS CARD */
+    /* ============================================= */
+    .fee-status-card {
+        background: var(--gray-50);
+        border: 1.5px solid var(--gray-200);
+        border-radius: var(--radius-sm);
+        padding: 16px 20px;
+        transition: var(--transition);
+    }
+
+        .fee-status-card:hover {
+            border-color: var(--primary-color);
+        }
+
+        .fee-status-card .fee-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--gray-500);
+            font-weight: 600;
+        }
+
+        .fee-status-card .fee-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--gray-800);
+        }
+
+            .fee-status-card .fee-value.text-success {
+                color: var(--success-color);
+            }
+
+            .fee-status-card .fee-value.text-danger {
+                color: var(--danger-color);
+            }
+
+            .fee-status-card .fee-value.text-warning {
+                color: var(--warning-color);
+            }
+
+    .fee-status-badge {
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+        .fee-status-badge.paid {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .fee-status-badge.pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .fee-status-badge.overdue {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .fee-status-badge.not-applicable {
+            background: var(--gray-200);
+            color: var(--gray-500);
+        }
+
+    /* ============================================= */
+    /* BUTTONS */
+    /* ============================================= */
+    .btn {
+        border-radius: var(--radius-sm);
+        font-weight: 500;
+        padding: 8px 20px;
+        font-size: 13px;
+        transition: var(--transition);
+        border: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .btn-primary {
+        background: var(--primary-color);
+        color: white;
+    }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+    .btn-light {
+        background: var(--gray-100);
+        color: var(--gray-700);
+        border: 1.5px solid var(--gray-200);
+    }
+
+        .btn-light:hover {
+            background: var(--gray-200);
+        }
+
+    .btn-outline-secondary {
+        border: 1.5px solid var(--gray-300);
+        background: transparent;
+        color: var(--gray-600);
+    }
+
+        .btn-outline-secondary:hover {
+            background: var(--gray-100);
+            border-color: var(--gray-400);
+        }
+
+    .btn-success {
+        background: var(--success-color);
+        color: white;
+    }
+
+        .btn-success:hover {
+            background: #16a34a;
+        }
+
+    .form-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding-top: 8px;
+    }
+
+    /* ============================================= */
+    /* TOAST */
+    /* ============================================= */
+    .toast-container {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        max-width: 380px;
+        width: 100%;
+        pointer-events: none;
+    }
+
+    .toast-custom {
+        background: white;
+        color: var(--gray-800);
+        padding: 14px 18px;
+        border-radius: var(--radius-sm);
+        box-shadow: var(--shadow-xl);
+        animation: slideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 9999;
+        pointer-events: auto;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-left: 4px solid var(--success-color);
+        font-weight: 500;
+        font-size: 13px;
+    }
+
+        .toast-custom i {
+            font-size: 18px;
+        }
+
+        .toast-custom.error {
+            border-left-color: var(--danger-color);
+        }
+
+            .toast-custom.error i {
+                color: var(--danger-color);
+            }
+
+        .toast-custom.warning {
+            border-left-color: var(--warning-color);
+        }
+
+            .toast-custom.warning i {
+                color: var(--warning-color);
+            }
+
+        .toast-custom.success i {
+            color: var(--success-color);
+        }
+
+    @@keyframes slideInRight {
+        from {
+            transform: translateX(100%) scale(0.95);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateX(0) scale(1);
+            opacity: 1;
+        }
+    }
+
+    @@keyframes slideOutRight {
+        from {
+            transform: translateX(0) scale(1);
+            opacity: 1;
+        }
+
+        to {
+            transform: translateX(100%) scale(0.95);
+            opacity: 0;
+        }
+    }
+
+    /* ============================================= */
+    /* LOADING OVERLAY */
+    /* ============================================= */
+    .loading-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(15, 23, 42, 0.5);
+        backdrop-filter: blur(4px);
+        z-index: 9998;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+
+        .loading-overlay.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    .loading-spinner {
+        width: 48px;
+        height: 48px;
+        border: 4px solid rgba(255,255,255,0.2);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+    }
+
+    @@keyframes spin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    .loading-text {
+        color: white;
+        margin-top: 16px;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    /* ============================================= */
+    /* RESPONSIVE */
+    /* ============================================= */
+    @@media (max-width: 992px) {
+        .content-wrapper {
+            padding: 16px 20px;
+        }
+
+        .page-header {
+            padding: 16px 20px;
+        }
+
+        .form-card .card-body {
+            padding: 16px;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+            .page-header .filter-actions {
+                width: 100%;
+            }
+
+                .page-header .filter-actions .btn {
+                    flex: 1;
+                    text-align: center;
+                }
+
+        .image-preview {
+            width: 100px;
+            height: 100px;
+        }
+
+        .form-actions {
+            flex-direction: column;
+        }
+
+            .form-actions .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+        .toast-container {
+            top: 12px;
+            right: 12px;
+            max-width: calc(100% - 24px);
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .content-wrapper {
+            padding: 12px;
+        }
+
+        .form-card .card-body {
+            padding: 12px;
+        }
+
+        .form-card .card-header {
+            padding: 12px 16px;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .page-header .page-title {
+            font-size: 17px;
+        }
+    }
+</style>
+
+<!-- ============================================= -->
+<!-- PAGE HEADER -->
+<!-- ============================================= -->
+<div class="page-header">
+    <div>
+        <h6 class="page-title">
+            <i class="fas fa-user-plus"></i> Add Student
+        </h6>
+        <p class="page-subtitle">Fill in the details below to register a new student</p>
+    </div>
+    <div class="filter-actions">
+        <button class="btn active" onclick="resetForm()">
+            <i class="fas fa-plus"></i> New
+        </button>
+        <button class="btn" onclick="window.location.href='/Student/AllStudent'">
+            <i class="fas fa-list"></i> List
+        </button>
+    </div>
+</div>
+
+<!-- ============================================= -->
+<!-- MAIN CONTENT -->
+<!-- ============================================= -->
+<div class="content-wrapper">
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">
+            <i class="fas fa-spinner fa-spin me-2"></i> Saving Student...
+        </p>
+    </div>
+
+    <!-- Form Card -->
+    <div class="form-card">
+        <div class="card-header">
+            <h6>
+                <i class="fas fa-edit"></i> Student Registration Form
+            </h6>
+            <span class="badge">
+                <i class="fas fa-calendar-alt me-1"></i> @DateTime.Now.ToString("dd MMM yyyy")
+            </span>
+        </div>
+
+        <div class="card-body">
+
+            <form id="studentForm"
+                  method="post"
+                  enctype="multipart/form-data"
+                  asp-controller="Student"
+                  asp-action="AddStudent"
+                  novalidate>
+
+                <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                <!-- ============================================= -->
+                <!-- PERSONAL INFORMATION -->
+                <!-- ============================================= -->
+                <div class="section-title">
+                    <i class="fas fa-user-circle"></i> Personal Information
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label required-field">Full Name</label>
+                        <input asp-for="Name" class="form-control" placeholder="Enter student's full name" id="Name">
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label required-field">Phone Number</label>
+                        <input asp-for="Phone" class="form-control" placeholder="03XX-XXXXXXX" id="Phone">
+                        <span asp-validation-for="Phone" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row g-3 mt-1">
+                    <div class="col-md-6">
+                        <label class="form-label required-field">Gender</label>
+                        <div class="mt-2">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" asp-for="Gender" value="Male" id="genderMale">
+                                <label class="form-check-label" for="genderMale">
+                                    <i class="fas fa-male text-primary"></i> Male
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" asp-for="Gender" value="Female" id="genderFemale">
+                                <label class="form-check-label" for="genderFemale">
+                                    <i class="fas fa-female text-danger"></i> Female
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" asp-for="Gender" value="Other" id="genderOther">
+                                <label class="form-check-label" for="genderOther">
+                                    <i class="fas fa-user"></i> Other
+                                </label>
+                            </div>
+                        </div>
+                        <span asp-validation-for="Gender" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label required-field">Date of Birth</label>
+                        <input asp-for="DateOfBirth" type="date" class="form-control" id="DateOfBirth">
+                        <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                        <div class="field-note">
+                            <i class="fas fa-info-circle"></i> Age will be calculated automatically
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="section-divider">
+
+                <!-- ============================================= -->
+                <!-- ADDRESS -->
+                <!-- ============================================= -->
+                <div class="section-title">
+                    <i class="fas fa-home"></i> Address
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label required-field">Address</label>
+                        <textarea asp-for="Address" class="form-control" rows="2" placeholder="Enter complete residential address" id="Address"></textarea>
+                        <span asp-validation-for="Address" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <hr class="section-divider">
+
+                <!-- ============================================= -->
+                <!-- GUARDIAN INFORMATION -->
+                <!-- ============================================= -->
+                <div class="section-title">
+                    <i class="fas fa-users"></i> Guardian Information
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label required-field">Father's Name</label>
+                        <input asp-for="FatherName" class="form-control" placeholder="Enter father's name" id="FatherName">
+                        <span asp-validation-for="FatherName" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label required-field">Father's Phone</label>
+                        <input asp-for="FatherPhone" class="form-control" placeholder="03XX-XXXXXXX" id="FatherPhone">
+                        <span asp-validation-for="FatherPhone" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row g-3 mt-1">
+                    <div class="col-md-6">
+                        <label class="form-label required-field">Family Code</label>
+                        <input asp-for="FamilyCode" class="form-control" placeholder="e.g., FAM-0001" id="FamilyCode">
+                        <span asp-validation-for="FamilyCode" class="text-danger"></span>
+                        <div class="field-note">
+                            <i class="fas fa-info-circle"></i> Used to match siblings under the same family
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="section-divider">
+
+                <!-- ============================================= -->
+                <!-- ACADEMIC INFORMATION -->
+                <!-- ============================================= -->
+                <div class="section-title">
+                    <i class="fas fa-graduation-cap"></i> Academic Information
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label required-field">Class</label>
+                        <select asp-for="ClassID" class="form-select" id="Class" asp-items="ViewBag.ClassList">
+                            <option value="" selected disabled>Select Class</option>
+                        </select>
+                        <span asp-validation-for="ClassID" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Section</label>
+                        <select asp-for="SectionID" class="form-select" id="Section" asp-items="ViewBag.SectionList">
+                            <option value="" selected disabled>Select Section</option>
+                        </select>
+                        <span asp-validation-for="SectionID" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label required-field">Status</label>
+                        <select asp-for="Status" class="form-select" id="Status">
+                            <option value="Active">Active</option>
+                            <option value="Left">Left</option>
+                            <option value="Graduated">Graduated</option>
+                        </select>
+                        <span asp-validation-for="Status" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row g-3 mt-1">
+                    <div class="col-md-6">
+                        <label class="form-label required-field">Roll Number</label>
+                        <input asp-for="RollNumber"
+                               id="RollNumber"
+                               class="form-control"
+                               placeholder="e.g., ROLL-001"
+                               readonly />
+                        <span asp-validation-for="RollNumber" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label required-field">Registration Number</label>
+                        <input asp-for="RegistrationNumber"
+                               id="RegistrationNumber"
+                               class="form-control"
+                               readonly />
+                        <span asp-validation-for="RegistrationNumber" class="text-danger"></span>
+                        <div class="field-note">
+                            <i class="fas fa-info-circle"></i> Must be unique
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3 mt-1">
+                    <div class="col-md-6">
+                        <label class="form-label required-field">Admission Date</label>
+                        <input asp-for="AdmissionDate" type="date" class="form-control" id="AdmissionDate">
+                        <span asp-validation-for="AdmissionDate" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <hr class="section-divider">
+
+                <!-- ============================================= -->
+                <!-- 🆕 FEE STATUS SECTION -->
+                <!-- ============================================= -->
+                <div class="section-title">
+                    <i class="fas fa-money-bill-wave"></i> Fee Information
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-12">
+                        <div class="fee-status-card">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="fee-label">Last Paid Date</div>
+                                    <div class="fee-value text-muted" style="font-size:14px;">
+                                        <i class="fas fa-calendar-alt me-2"></i>
+                                        <span id="lastPaidDisplay">Not Paid Yet</span>
+                                    </div>
+                                    <div class="field-note">
+                                        <i class="fas fa-info-circle"></i> This will be updated when first payment is made
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="fee-label">Current Status</div>
+                                    <div>
+                                        <span class="fee-status-badge not-applicable" id="feeStatusBadge">
+                                            <i class="fas fa-clock me-1"></i> Not Applicable
+                                        </span>
+                                    </div>
+                                    <div class="field-note">
+                                        <i class="fas fa-info-circle"></i> Status will update after payment
+                                    </div>
+                                </div>
+                            </div>
+                            <hr class="my-3" />
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="fee-label">Monthly Fee</div>
+                                    <div class="fee-value" style="font-size:16px;">
+                                        <span id="monthlyFeeDisplay">₹0</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="fee-label">Pending Months</div>
+                                    <div class="fee-value" style="font-size:16px;">
+                                        <span id="pendingMonthsDisplay">0</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="fee-label">Total Pending</div>
+                                    <div class="fee-value text-danger" style="font-size:16px;">
+                                        ₹<span id="totalPendingDisplay">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-md-12">
+                                    <div class="alert alert-info mb-0" style="font-size:13px;">
+                                        <i class="fas fa-lightbulb me-2"></i>
+                                        <strong>Note:</strong> New student has no fee pending. Fee tracking will start automatically from admission date.
+                                        <a href="#" class="alert-link" onclick="loadFeeSettings()">View fee settings</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 🆕 HIDDEN FIELDS FOR FEE -->
+                <input type="hidden" asp-for="LastPaidDate" id="LastPaidDate" />
+                <input type="hidden" id="MonthlyFee" value="0" />
+                <input type="hidden" id="PendingMonths" value="0" />
+                <input type="hidden" id="TotalPending" value="0" />
+
+                <hr class="section-divider">
+
+                <!-- ============================================= -->
+                <!-- STUDENT PICTURE & BARCODE -->
+                <!-- ============================================= -->
+                <div class="section-title">
+                    <i class="fas fa-image"></i> Student Picture &amp; Barcode
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Student Picture</label>
+                        <div class="image-preview-container">
+                            <div class="image-preview" id="imagePreview" onclick="document.getElementById('StudentPicFile').click()">
+                                <img id="imgPreview" src="#" alt="Student Picture" style="display: none;" />
+                                <div class="placeholder" id="placeholderText">
+                                    <i class="fas fa-camera"></i>
+                                    <span>Click to upload<br><small>JPG, PNG, GIF</small></span>
+                                </div>
+                            </div>
+                            <div class="upload-btn-wrapper">
+                                <button class="btn btn-light" type="button">
+                                    <i class="fas fa-upload"></i> Choose Image
+                                </button>
+                                <input type="file" id="StudentPicFile" name="StudentPicFile" accept="image/*" onchange="previewImage(event)" />
+                            </div>
+                            <div class="field-note mt-2">
+                                <i class="fas fa-info-circle"></i> Max size: 2MB
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Barcode</label>
+                        <div class="barcode-container">
+                            <div id="barcodePreview" style="display: block;">
+                                <img id="barcodeImg" src="#" alt="Barcode" />
+                            </div>
+                            <div id="barcodeText" class="barcode-text"></div>
+                            <div>
+                                <button type="button" class="btn-generate-barcode" onclick="generateBarcode()">
+                                    <i class="fas fa-sync"></i> Generate New
+                                </button>
+                            </div>
+                            <div class="field-note mt-2">
+                                <i class="fas fa-info-circle"></i> Auto-generated unique barcode
+                            </div>
+                        </div>
+                        <input type="hidden" asp-for="Barcode" id="Barcode" />
+                    </div>
+                </div>
+
+                <hr class="section-divider">
+
+                <!-- ============================================= -->
+                <!-- FORM ACTIONS -->
+                <!-- ============================================= -->
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <i class="fas fa-save"></i> Save Student
+                    </button>
+                    <button type="button" class="btn btn-light" onclick="resetForm()">
+                        <i class="fas fa-undo"></i> Reset
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary" onclick="window.location.href='/Student/AllStudent'">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ============================================= -->
+<!-- SCRIPTS -->
+<!-- ============================================= -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+    $(document).ready(function () {
+    console.log('✅ Add Student page loaded!');
+
+    // ===== Admission Date set karo =====
+    if (!document.getElementById('AdmissionDate').value) {
+    var today = new Date().toISOString().split('T')[0];
+    document.getElementById('AdmissionDate').value = today;
+    }
+
+    // ===== Barcode generate karo =====
+    setTimeout(function() {
+    generateBarcode();
+    }, 200);
+
+    // ===== Class change par fee fetch karo =====
+    $('#Class').on('change', function() {
+    var classId = $(this).val();
+    if (classId) {
+    loadFeeSettings(classId);
+    } else {
+    resetFeeDisplay();
+    }
+    });
+
+    // =============================================
+    // 🔥 TOAST FUNCTION
+    // =============================================
+    window.showToast = function(message, type = 'success') {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+
+    let icon = 'fa-check-circle';
+    let className = 'success';
+
+    if (type === 'error') {
+    icon = 'fa-exclamation-circle';
+    className = 'error';
+    } else if (type === 'warning') {
+    icon = 'fa-exclamation-triangle';
+    className = 'warning';
+    }
+
+    toast.className = 'toast-custom ' + className;
+    toast.innerHTML = '<i class="fas ' + icon + '"></i> ' + message;
+
+    container.appendChild(toast);
+
+    setTimeout(() => {
+    toast.style.animation = 'slideOutRight 0.4s cubic-bezier(0.4, 0, 0.2, 1)';
+    setTimeout(() => toast.remove(), 400);
+    }, 4000);
+
+    toast.addEventListener('click', function() {
+    toast.style.animation = 'slideOutRight 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+    setTimeout(() => toast.remove(), 300);
+    });
+    };
+
+    // =============================================
+    // 🔥 LOAD FEE SETTINGS
+    // =============================================
+    window.loadFeeSettings = function(classId) {
+    if (!classId) {
+    classId = $('#Class').val();
+    }
+
+    if (!classId) {
+    resetFeeDisplay();
+    return;
+    }
+
+    $.ajax({
+    url: '/Student/GetFeeSettingsByClass',
+    type: 'GET',
+    data: { classId: classId },
+    success: function(response) {
+    if (response.success) {
+    var settings = response.settings;
+    $('#MonthlyFee').val(settings.monthlyFee);
+    $('#monthlyFeeDisplay').text('₹' + settings.monthlyFee);
+
+    // Calculate pending months for new student
+    var admissionDate = $('#AdmissionDate').val();
+    if (admissionDate) {
+    var today = new Date();
+    var admission = new Date(admissionDate);
+    var months = (today.getFullYear() - admission.getFullYear()) * 12 +
+    (today.getMonth() - admission.getMonth());
+
+    // If admission date is after 1st of month, count current month
+    if (admission.getDate() > 1) {
+    months += 1;
+    }
+
+    var pendingMonths = months > 0 ? months : 0;
+    $('#PendingMonths').val(pendingMonths);
+    $('#pendingMonthsDisplay').text(pendingMonths);
+
+    var totalPending = pendingMonths * settings.monthlyFee;
+    $('#TotalPending').val(totalPending);
+    $('#totalPendingDisplay').text(totalPending);
+
+    if (pendingMonths > 0) {
+    $('#feeStatusBadge').removeClass('not-applicable paid').addClass('pending');
+    $('#feeStatusBadge').html('<i class="fas fa-clock me-1"></i> Pending');
+    } else {
+    $('#feeStatusBadge').removeClass('not-applicable pending').addClass('paid');
+    $('#feeStatusBadge').html('<i class="fas fa-check me-1"></i> Paid');
+    }
+    }
+    } else {
+    resetFeeDisplay();
+    showToast(response.message || 'No fee settings found for this class', 'warning');
+    }
+    },
+    error: function() {
+    resetFeeDisplay();
+    }
+    });
+    };
+
+    // =============================================
+    // 🔥 RESET FEE DISPLAY
+    // =============================================
+    window.resetFeeDisplay = function() {
+    $('#MonthlyFee').val(0);
+    $('#monthlyFeeDisplay').text('₹0');
+    $('#PendingMonths').val(0);
+    $('#pendingMonthsDisplay').text('0');
+    $('#TotalPending').val(0);
+    $('#totalPendingDisplay').text('0');
+    $('#feeStatusBadge').removeClass('paid pending overdue').addClass('not-applicable');
+    $('#feeStatusBadge').html('<i class="fas fa-clock me-1"></i> Not Applicable');
+    };
+
+    // =============================================
+    // 🔥 RESET FORM
+    // =============================================
+    window.resetForm = function() {
+    $('#studentForm')[0].reset();
+    $('#RollNumber').val('');
+    $('#RegistrationNumber').val('');
+    $('#Barcode').val('');
+
+    document.getElementById('imgPreview').style.display = 'none';
+    document.getElementById('imgPreview').src = '#';
+    document.getElementById('placeholderText').style.display = 'block';
+    document.getElementById('StudentPicFile').value = '';
+
+    document.getElementById('barcodeText').textContent = '';
+    document.getElementById('barcodeImg').src = '#';
+    document.getElementById('barcodePreview').style.display = 'block';
+
+    var today = new Date().toISOString().split('T')[0];
+    document.getElementById('AdmissionDate').value = today;
+
+    resetFeeDisplay();
+    generateBarcode();
+    showToast('Form has been reset!', 'warning');
+    };
+
+    // =============================================
+    // 🔥 PREVIEW IMAGE
+    // =============================================
+    window.previewImage = function(event) {
+    var file = event.target.files[0];
+    if (!file) return;
+
+    if (file.size > 2 * 1024 * 1024) {
+    showToast('Image size must be less than 2MB', 'error');
+    event.target.value = '';
+    return;
+    }
+
+    var reader = new FileReader();
+    reader.onload = function() {
+    var output = document.getElementById('imgPreview');
+    output.src = reader.result;
+    output.style.display = 'block';
+    document.getElementById('placeholderText').style.display = 'none';
+    }
+    reader.readAsDataURL(file);
+    };
+
+    // =============================================
+    // 🔥 GENERATE BARCODE
+    // =============================================
+    window.generateBarcode = function() {
+    var now = new Date();
+    var year = now.getFullYear().toString().substr(-2);
+    var month = String(now.getMonth() + 1).padStart(2, '0');
+    var day = String(now.getDate()).padStart(2, '0');
+    var random = String(Math.floor(1000 + Math.random() * 9000));
+
+    var barcode = 'STU' + year + month + day + random;
+
+    document.getElementById('Barcode').value = barcode;
+    document.getElementById('barcodeText').textContent = barcode;
+
+    var barcodeUrl = 'https://barcode.tec-it.com/barcode.ashx?data=' + barcode + '&code=Code128&dpi=96&datatype=Image&type=Jpg';
+    var img = document.getElementById('barcodeImg');
+    img.src = barcodeUrl;
+    img.onerror = function() {
+    document.getElementById('barcodePreview').style.display = 'block';
+    img.alt = 'Barcode: ' + barcode;
+    };
+    document.getElementById('barcodePreview').style.display = 'block';
+    };
+
+    // =============================================
+    // 🔥 ADMISSION DATE CHANGE - Update Fee
+    // =============================================
+    $('#AdmissionDate').on('change', function() {
+    var classId = $('#Class').val();
+    if (classId) {
+    loadFeeSettings(classId);
+    }
+    });
+
+    // =============================================
+    // 🔥 FORM SUBMIT
+    // =============================================
+    $('#studentForm').on('submit', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+
+    var formData = new FormData(this);
+    var submitBtn = $('#submitBtn');
+    var overlay = $('#loadingOverlay');
+
+    var required = ['Name', 'Phone', 'DateOfBirth', 'Address', 'FatherName', 'FatherPhone', 'FamilyCode', 'Class', 'AdmissionDate'];
+    var isValid = true;
+
+    $('#studentForm input, #studentForm select, #studentForm textarea').removeClass('is-invalid is-valid');
+
+    required.forEach(function(id) {
+    var el = $('#' + id);
+    if (el.length) {
+    if (!el.val() || !el.val().trim()) {
+    el.addClass('is-invalid');
+    isValid = false;
+    } else {
+    el.addClass('is-valid');
+    }
+    }
+    });
+
+    if (!$('input[name="Gender"]:checked').val()) {
+    $('input[name="Gender"]').closest('.form-check').addClass('is-invalid');
+    isValid = false;
+    }
+
+    if (!isValid) {
+    showToast('Please fill all required fields!', 'error');
+    return;
+    }
+
+    submitBtn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Saving...');
+    overlay.addClass('active');
+
+    $.ajax({
+    url: '/Student/AddStudent',
+    type: 'POST',
+    data: formData,
+    processData: false,
+    contentType: false,
+    timeout: 30000,
+    success: function (response) {
+    overlay.removeClass('active');
+
+    if (response.success) {
+    showToast(response.message || '✅ Student added successfully!', 'success');
+
+    $('#studentForm')[0].reset();
+    $('#RollNumber').val('');
+    $('#RegistrationNumber').val('');
+
+    if (response.nextRegistrationNumber) {
+    $('#RegistrationNumber').val(response.nextRegistrationNumber);
+    }
+    if (response.nextRollNumber) {
+    $('#RollNumber').val(response.nextRollNumber);
+    }
+
+    document.getElementById('imgPreview').style.display = 'none';
+    document.getElementById('imgPreview').src = '#';
+    document.getElementById('placeholderText').style.display = 'block';
+    document.getElementById('StudentPicFile').value = '';
+
+    var today = new Date().toISOString().split('T')[0];
+    document.getElementById('AdmissionDate').value = today;
+
+    resetFeeDisplay();
+    generateBarcode();
+    submitBtn.prop('disabled', false).html('<i class="fas fa-save"></i> Save Student');
+
+    } else {
+    showToast(response.message || '❌ Error saving student!', 'error');
+    submitBtn.prop('disabled', false).html('<i class="fas fa-save"></i> Save Student');
+    }
+    },
+    error: function (xhr) {
+    overlay.removeClass('active');
+
+    if (xhr.status === 400) {
+    try {
+    var response = JSON.parse(xhr.responseText);
+    if (response && response.errors) {
+    var errorMsg = '';
+    $.each(response.errors, function (key, value) {
+    errorMsg += value.join(', ') + '<br>';
+    });
+    showToast(errorMsg || 'Validation error!', 'error');
+    } else {
+    showToast('Validation error! Please check your inputs.', 'error');
+    }
+    } catch (e) {
+    showToast('Validation error! Please check your inputs.', 'error');
+    }
+    } else if (xhr.status === 500) {
+    showToast('Server error! Please try again later.', 'error');
+    } else if (xhr.status === 0) {
+    showToast('Network error! Please check your connection.', 'error');
+    } else {
+    showToast('Something went wrong! Please try again.', 'error');
+    }
+
+    submitBtn.prop('disabled', false).html('<i class="fas fa-save"></i> Save Student');
+    }
+    });
+    });
+
+    // =============================================
+    // 🔥 ENTER KEY SUPPORT
+    // =============================================
+    $('#studentForm input, #studentForm select, #studentForm textarea').on('keypress', function(e) {
+    if (e.which === 13 && !$(this).is('textarea')) {
+    e.preventDefault();
+    $('#studentForm').submit();
+    }
+    });
+
+    console.log('✅ All scripts initialized!');
+    });
+</script>

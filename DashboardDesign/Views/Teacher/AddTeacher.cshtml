@@ -1,0 +1,823 @@
+﻿@model DashboardDesign.Models.AddTeacherModel
+
+@{
+    ViewData["Title"] = "Add Teacher";
+}
+
+<style>
+    .content-wrapper {
+        padding: 20px;
+        background-color: #f5f6fa;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .content-header {
+        margin-bottom: 20px;
+    }
+
+    .page-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 4px;
+    }
+
+    .page-subtitle {
+        font-size: 14px;
+        color: #8492a6;
+        margin-bottom: 0;
+    }
+
+    .form-card {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 30px 32px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .form-section-title {
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #3b7ddd;
+        margin-bottom: 16px;
+    }
+
+    .section-divider {
+        margin: 24px 0;
+        border-color: #e1e5eb;
+    }
+
+    .form-card .form-label {
+        font-weight: 500;
+        font-size: 14px;
+        color: #445069;
+        margin-bottom: 6px;
+    }
+
+    .form-card .form-control,
+    .form-card .form-select {
+        border: 1px solid #e1e5eb;
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-size: 14px;
+        background-color: #fafbfc;
+    }
+
+        .form-card .form-control:focus,
+        .form-card .form-select:focus {
+            border-color: #3b7ddd;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(59, 125, 221, 0.15);
+        }
+
+        .form-card .form-control::placeholder {
+            color: #adb5bd;
+            font-size: 13.5px;
+        }
+
+    .form-check-input:checked {
+        background-color: #3b7ddd;
+        border-color: #3b7ddd;
+    }
+
+    .btn-primary {
+        background-color: #3b7ddd;
+        border-color: #3b7ddd;
+    }
+
+        .btn-primary:hover {
+            background-color: #2f66b8;
+            border-color: #2f66b8;
+        }
+
+    .form-actions {
+        margin-top: 10px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+        .form-actions .btn {
+            border-radius: 8px;
+            font-weight: 500;
+            padding: 9px 24px;
+        }
+
+    .required-field::after {
+        content: " *";
+        color: #dc3545;
+        font-weight: 700;
+    }
+
+    .field-note {
+        font-size: 12px;
+        color: #8492a6;
+        margin-top: 4px;
+    }
+
+    .toast-container {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 9999;
+    }
+
+    .toast-custom {
+        background: #28a745;
+        color: white;
+        padding: 15px 25px;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        margin-bottom: 10px;
+        animation: slideIn 0.5s ease;
+        z-index: 9999;
+    }
+
+        .toast-custom.error {
+            background: #dc3545;
+        }
+
+    @@keyframes slideIn {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    /* Teacher Details Input Row */
+    .detail-input-row {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        border: 1px solid #e1e5eb;
+    }
+
+        .detail-input-row .form-control,
+        .detail-input-row .form-select {
+            background-color: #ffffff;
+        }
+
+    .btn-add-detail {
+        border-radius: 8px;
+        font-weight: 500;
+        padding: 8px 20px;
+        height: 42px;
+    }
+
+    /* Teacher Details Table Styles */
+    .details-table-container {
+        border: 1px solid #e1e5eb;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .details-table {
+        margin-bottom: 0;
+    }
+
+        .details-table thead {
+            background-color: #f8f9fa;
+        }
+
+        .details-table th {
+            font-size: 13px;
+            font-weight: 600;
+            color: #445069;
+            padding: 12px 14px;
+            border-bottom: 2px solid #e1e5eb;
+        }
+
+        .details-table td {
+            padding: 10px 14px;
+            vertical-align: middle;
+            border-bottom: 1px solid #e1e5eb;
+        }
+
+    .btn-remove-row {
+        color: #dc3545;
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+        padding: 4px 8px;
+        border-radius: 4px;
+        transition: all 0.2s;
+    }
+
+        .btn-remove-row:hover {
+            background-color: #fce4e4;
+            color: #c82333;
+        }
+
+    .empty-row td {
+        padding: 20px;
+        color: #adb5bd;
+    }
+</style>
+
+<div class="content-wrapper">
+    <div class="content-header">
+        <div>
+            <h4 class="page-title">Add Teacher</h4>
+            <p class="page-subtitle">Fill in the details below to register a new teacher</p>
+        </div>
+    </div>
+
+    <div class="form-card">
+        <form id="teacherForm" method="post" action="/Teacher/AddTeacher">
+
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+            <!-- PERSONAL INFORMATION -->
+            <div class="form-section-title">
+                <i class="fas fa-user-tie me-1"></i> Personal Information
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label required-field">Full Name</label>
+                    <input asp-for="FullName" class="form-control" placeholder="Enter teacher's full name">
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label required-field">Father's Name</label>
+                    <input asp-for="FatherName" class="form-control" placeholder="Enter father's name">
+                    <span asp-validation-for="FatherName" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label required-field">CNIC</label>
+                    <input asp-for="CNIC" class="form-control" placeholder="XXXXX-XXXXXXX-X">
+                    <span asp-validation-for="CNIC" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="form-label required-field">Gender</label><br>
+                    <div class="form-check form-check-inline mt-2">
+                        <input class="form-check-input" type="radio" asp-for="Gender" value="Male" id="genderMale">
+                        <label class="form-check-label" for="genderMale">
+                            <i class="fas fa-male text-primary"></i> Male
+                        </label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" asp-for="Gender" value="Female" id="genderFemale">
+                        <label class="form-check-label" for="genderFemale">
+                            <i class="fas fa-female text-danger"></i> Female
+                        </label>
+                    </div>
+                    <span asp-validation-for="Gender" class="text-danger d-block"></span>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="form-label required-field">Date of Birth</label>
+                    <input asp-for="DateOfBirth" type="date" class="form-control">
+                    <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label required-field">Mobile Number</label>
+                    <input asp-for="MobileNumber" class="form-control" placeholder="03XX-XXXXXXX">
+                    <span asp-validation-for="MobileNumber" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Email Address</label>
+                    <input asp-for="Email" type="email" class="form-control" placeholder="teacher@example.com">
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+            </div>
+
+            <hr class="section-divider">
+
+            <!-- ADDRESS -->
+            <div class="form-section-title">
+                <i class="fas fa-home me-1"></i> Address
+            </div>
+
+            <div class="row">
+                <div class="col-md-12 mb-3">
+                    <label class="form-label required-field">Address</label>
+                    <textarea asp-for="Address" class="form-control" rows="2" placeholder="Enter complete residential address"></textarea>
+                    <span asp-validation-for="Address" class="text-danger"></span>
+                </div>
+            </div>
+
+            <hr class="section-divider">
+
+            <!-- EMPLOYMENT INFORMATION -->
+            <div class="form-section-title">
+                <i class="fas fa-briefcase me-1"></i> Employment Information
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label required-field">Joining Date</label>
+                    <input asp-for="JoiningDate" type="date" class="form-control">
+                    <span asp-validation-for="JoiningDate" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label required-field">Salary</label>
+                    <input asp-for="Salary" type="number" step="0.01" class="form-control" placeholder="e.g., 50000">
+                    <span asp-validation-for="Salary" class="text-danger"></span>
+                    <div class="field-note">Enter monthly salary in PKR</div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label required-field">Status</label>
+                    <select asp-for="Status" class="form-select">
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                        <option value="On Leave">On Leave</option>
+                        <option value="Resigned">Resigned</option>
+                        <option value="Terminated">Terminated</option>
+                    </select>
+                    <span asp-validation-for="Status" class="text-danger"></span>
+                </div>
+            </div>
+
+            <hr class="section-divider">
+
+            <!-- TEACHER DETAILS - INPUT ROW + GRID -->
+            <div class="form-section-title">
+                <i class="fas fa-chalkboard-teacher me-1"></i> Teacher Details (Subjects & Classes)
+            </div>
+
+            <!-- INPUT ROW FOR ADDING DETAILS -->
+            <div class="detail-input-row">
+                <div class="row g-3">
+                    <!-- Subject -->
+                    <div class="col-md-2 mb-2">
+                        <label class="form-label">Subject</label>
+                        <select id="ddlSubject" class="form-select">
+                            <option value="">-- Select Subject --</option>
+                            @if (ViewBag.SubjectList != null)
+                            {
+                                foreach (SelectListItem item in ViewBag.SubjectList)
+                                {
+                                    <option value="@item.Value">@item.Text</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Day -->
+                    <div class="col-md-2 mb-2">
+                        <label class="form-label required-field">Day</label>
+                        <select id="ddlDay" class="form-select">
+                            <option value="">-- Select Day --</option>
+                            <option value="Monday">Monday</option>
+                            <option value="Tuesday">Tuesday</option>
+                            <option value="Wednesday">Wednesday</option>
+                            <option value="Thursday">Thursday</option>
+                            <option value="Friday">Friday</option>
+                            <option value="Saturday">Saturday</option>
+                            <option value="Sunday">Sunday</option>
+                        </select>
+                    </div>
+
+                    <!-- Class -->
+                    <div class="col-md-2 mb-2">
+                        <label class="form-label">Class</label>
+                        <select id="ddlClass" class="form-select">
+                            <option value="">Select Class</option>
+                            @if (ViewBag.ClassList != null)
+                            {
+                                foreach (SelectListItem item in ViewBag.ClassList)
+                                {
+                                    <option value="@item.Value">@item.Text</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Room -->
+                    <div class="col-md-2 mb-2">
+                        <label class="form-label">Room</label>
+                        <select id="ddlRoom" class="form-select">
+                            <option value="">Select Room</option>
+                            @if (ViewBag.RoomList != null)
+                            {
+                                foreach (SelectListItem item in ViewBag.RoomList)
+                                {
+                                    <option value="@item.Value">@item.Text</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Section -->
+                    <div class="col-md-2 mb-2">
+                        <label class="form-label">Section</label>
+                        <select id="ddlSection" class="form-select">
+                            <option value="">Select Section</option>
+                            @if (ViewBag.SectionList != null)
+                            {
+                                foreach (SelectListItem item in ViewBag.SectionList)
+                                {
+                                    <option value="@item.Value">@item.Text</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                 @*    <!-- Weekly Lectures -->
+                    <div class="col-md-2 mb-2">
+                        <label class="form-label">Weekly Lectures</label>
+                        <input type="number" id="txtLectures" class="form-control" placeholder="e.g., 5" min="1">
+                    </div> *@
+
+                    <!-- Start Time -->
+                    <div class="col-md-2 mb-2">
+                        <label class="form-label">Start Time</label>
+                        <input type="time" id="txtStartTime" class="form-control">
+                    </div>
+
+                    <!-- End Time -->
+                    <div class="col-md-2 mb-2">
+                        <label class="form-label">End Time</label>
+                        <input type="time" id="txtEndTime" class="form-control">
+                    </div>
+
+                    <!-- Remark -->
+                    <div class="col-md-2 mb-2">
+                        <label class="form-label">Remark</label>
+                        <input type="text" id="txtRemark" class="form-control" placeholder="Optional">
+                    </div>
+
+                    <!-- Add Button -->
+                    <div class="col-md-2 mb-2 d-flex align-items-end">
+                        <button type="button" class="btn btn-primary btn-add-detail w-100" onclick="addDetailRow()">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- DETAILS GRID/TABLE -->
+            <div class="details-table-container">
+                <table class="table details-table" id="detailsTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 12%;">Subject</th>
+                            <th style="width: 12%;">Day</th>
+                            <th style="width: 12%;">Class</th>
+                            <th style="width: 10%;">Room</th>
+                            <th style="width: 10%;">Section</th>
+                            <th style="width: 10%;">Start Time</th>
+                            <th style="width: 10%;">End Time</th>
+                            <th style="width: 10%;">Remark</th>
+                            <th style="width: 4%; text-align:center;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="detailsBody">
+                        <!-- Dynamic rows will be added here -->
+                        <tr id="noDataRow">
+                            <td colspan="10" class="text-center text-muted py-3">
+                                <i class="fas fa-info-circle me-1"></i> No records added yet
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <hr class="section-divider">
+
+            <!-- FORM ACTIONS -->
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary px-4">
+                    <i class="fas fa-save me-1"></i> Save Teacher
+                </button>
+                <button type="reset" class="btn btn-light border px-4" onclick="resetForm()">
+                    <i class="fas fa-undo me-1"></i> Reset
+                </button>
+                <a asp-controller="Teacher" asp-action="AllTeachers" class="btn btn-secondary px-4">
+                    <i class="fas fa-arrow-left me-1"></i> Back to List
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    // =============================================
+    // GLOBAL VARIABLE FOR ROW COUNT
+    // =============================================
+    var detailRowIndex = 0;
+
+    $(document).ready(function () {
+    console.log('Add Teacher page loaded successfully!');
+
+    // Show Toast Message
+    function showToast(message, isError = false) {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = 'toast-custom' + (isError ? ' error' : '');
+    toast.innerHTML = '<i class="fas ' + (isError ? 'fa-exclamation-circle' : 'fa-check-circle') + ' me-2"></i> ' + message;
+    container.appendChild(toast);
+    setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transition = 'opacity 0.5s';
+    setTimeout(() => toast.remove(), 500);
+    }, 3000);
+    }
+
+    // Format Time to 12-hour format
+    function formatTime12Hour(time) {
+    if (!time) return "";
+    let parts = time.split(":");
+    let hour = parseInt(parts[0], 10);
+    let minute = parts[1];
+    let ampm = hour >= 12 ? "PM" : "AM";
+    hour = hour % 12;
+    if (hour === 0) hour = 12;
+    return hour + ":" + minute + " " + ampm;
+    }
+
+    // Reset Form
+    window.resetForm = function() {
+    $('#teacherForm')[0].reset();
+    // Clear all detail rows
+    $('#detailsBody tr:not(#noDataRow)').remove();
+    $('#noDataRow').show();
+    detailRowIndex = 0;
+    // Clear input fields
+    $('#ddlSubject').val('');
+    $('#ddlDay').val('');
+    $('#ddlClass').val('');
+    $('#ddlRoom').val('');
+    $('#ddlSection').val('');
+    $('#txtStartTime').val('');
+    $('#txtEndTime').val('');
+    $('#txtRemark').val('');
+    };
+
+    // =============================================
+    // ADD DYNAMIC ROW - FROM INPUT TO GRID
+    // =============================================
+    window.addDetailRow = function() {
+    // Get values from input fields
+    var subject = $('#ddlSubject').val();
+    var subjectText = $('#ddlSubject option:selected').text();
+
+    var day = $('#ddlDay').val();
+    var dayText = $('#ddlDay option:selected').text();
+
+    var classId = $('#ddlClass').val();
+    var className = $('#ddlClass option:selected').text();
+
+    var roomId = $('#ddlRoom').val();
+    var roomName = $('#ddlRoom option:selected').text();
+
+    var section = $('#ddlSection').val();
+    var sectionName = $('#ddlSection option:selected').text();
+
+    var startTime = $('#txtStartTime').val();
+    var endTime = $('#txtEndTime').val();
+
+    var startTimeDisplay = formatTime12Hour(startTime);
+    var endTimeDisplay = formatTime12Hour(endTime);
+
+    var remark = $('#txtRemark').val().trim();
+
+    // Validation
+    if (subject === '') {
+    showToast('Please select Subject!', true);
+    $('#ddlSubject').focus();
+    return;
+    }
+    if (day === '') {
+    showToast('Please select Day!', true);
+    $('#ddlDay').focus();
+    return;
+    }
+    if (classId === '') {
+    showToast('Please select Class!', true);
+    $('#ddlClass').focus();
+    return;
+    }
+    if (roomId === '') {
+    showToast('Please select Room!', true);
+    $('#ddlRoom').focus();
+    return;
+    }
+    if (section === '') {
+    showToast('Please select Section!', true);
+    $('#ddlSection').focus();
+    return;
+    }
+  
+    if (startTime === '') {
+    showToast('Please select Start Time!', true);
+    $('#txtStartTime').focus();
+    return;
+    }
+    if (endTime === '') {
+    showToast('Please select End Time!', true);
+    $('#txtEndTime').focus();
+    return;
+    }
+
+    // Remove no data row if exists
+    $('#noDataRow').hide();
+
+  var newRow = `
+<tr class="detail-row">
+<!-- Subject -->
+<td>
+<input type="hidden" name="TeacherDetails[${detailRowIndex}].SubjectID" value="${escapeHtml(subject)}" />
+${escapeHtml(subjectText)}
+</td>
+<!-- Day -->
+<td>
+<input type="hidden" name="TeacherDetails[${detailRowIndex}].Day" value="${escapeHtml(day)}" />
+${escapeHtml(dayText)}
+</td>
+<!-- Class -->
+<td>
+<input type="hidden" name="TeacherDetails[${detailRowIndex}].ClassID" value="${escapeHtml(classId)}" />
+${escapeHtml(className)}
+</td>
+<!-- Room -->
+<td>
+<input type="hidden" name="TeacherDetails[${detailRowIndex}].RoomID" value="${escapeHtml(roomId)}" />
+${escapeHtml(roomName)}
+</td>
+<!-- Section -->
+<td>
+<input type="hidden" name="TeacherDetails[${detailRowIndex}].SectionID" value="${escapeHtml(section)}" />
+${escapeHtml(sectionName)}
+</td>
+<!-- Start Time -->
+<td>
+<input type="hidden" name="TeacherDetails[${detailRowIndex}].StartTime" value="${escapeHtml(startTimeDisplay)}" />
+${escapeHtml(startTimeDisplay)}
+</td>
+<!-- End Time -->
+<td>
+<input type="hidden" name="TeacherDetails[${detailRowIndex}].EndTime" value="${escapeHtml(endTimeDisplay)}" />
+${escapeHtml(endTimeDisplay)}
+</td>
+<!-- Remark -->
+<td>
+<input type="hidden" name="TeacherDetails[${detailRowIndex}].Remarks" value="${escapeHtml(remark)}" />
+${escapeHtml(remark) || '-'}
+</td>
+<!-- Action -->
+<td style="text-align:center;">
+<button type="button" class="btn-remove-row" onclick="removeDetailRow(this)">
+<i class="fas fa-times-circle"></i>
+</button>
+</td>
+</tr>
+`;
+
+    $('#detailsBody').append(newRow);
+    detailRowIndex++;
+
+    // Clear input fields after adding
+    $('#ddlSubject').val('');
+    $('#ddlDay').val('');
+    $('#ddlClass').val('');
+    $('#ddlRoom').val('');
+    $('#ddlSection').val('');
+    $('#txtStartTime').val('');
+    $('#txtEndTime').val('');
+    $('#txtRemark').val('');
+
+    // Focus on subject for next entry
+    $('#ddlSubject').focus();
+
+    showToast('Row added successfully!');
+    };
+
+    // =============================================
+    // HELPER: ESCAPE HTML TO PREVENT XSS
+    // =============================================
+    function escapeHtml(text) {
+    if (!text) return '';
+    return text.replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+    }
+
+    // =============================================
+    // REMOVE DYNAMIC ROW
+    // =============================================
+    window.removeDetailRow = function(btn) {
+    $(btn).closest('tr').remove();
+    // Re-index remaining rows
+    $('#detailsBody tr:not(#noDataRow)').each(function(index) {
+    $(this).find('input[type="hidden"]').each(function() {
+    var name = $(this).attr('name');
+    if (name) {
+    var newName = name.replace(/TeacherDetails\[\d+\]/, `TeacherDetails[${index}]`);
+    $(this).attr('name', newName);
+    }
+    });
+    });
+    detailRowIndex = $('#detailsBody tr:not(#noDataRow)').length;
+    var remainingRows = $('#detailsBody tr:not(#noDataRow)').length;
+    if (remainingRows === 0) {
+    $('#noDataRow').show();
+    detailRowIndex = 0;
+    }
+    showToast('Row removed!');
+    };
+
+    // =============================================
+    // ENTER KEY SUPPORT FOR ADD ROW
+    // =============================================
+    $(document).on('keypress', '#ddlSubject, #ddlDay, #ddlClass, #ddlRoom, #ddlSection, #txtStartTime, #txtEndTime, #txtRemark', function(e) {
+    if (e.key === 'Enter') {
+    e.preventDefault();
+    addDetailRow();
+    }
+    });
+
+    // =============================================
+    // AJAX FORM SUBMIT - NO PAGE RELOAD
+    // =============================================
+    $('#teacherForm').on('submit', function (e) {
+    e.preventDefault();
+    // Check if at least one detail row exists
+    var rowCount = $('#detailsBody tr:not(#noDataRow)').length;
+    if (rowCount === 0) {
+    showToast('Please add at least one subject detail!', true);
+    return;
+    }
+    var formData = new FormData(this);
+
+    $.ajax({
+    url: '/Teacher/AddTeacher',
+    type: 'POST',
+    data: formData,
+    processData: false,
+    contentType: false,
+    success: function (response) {
+    if (response.success) {
+    showToast(response.message || 'Teacher added successfully!');
+    // Reset form
+    $('#teacherForm')[0].reset();
+    // Clear detail rows
+    $('#detailsBody tr:not(#noDataRow)').remove();
+    $('#noDataRow').show();
+    detailRowIndex = 0;
+    // Clear input fields
+    $('#ddlSubject').val('');
+    $('#ddlDay').val('');
+    $('#ddlClass').val('');
+    $('#ddlRoom').val('');
+    $('#ddlSection').val('');
+    $('#txtStartTime').val('');
+    $('#txtEndTime').val('');
+    $('#txtRemark').val('');
+    } else {
+    showToast(response.message || 'Error saving teacher!', true);
+    }
+    },
+    error: function (xhr) {
+    console.log('Error:', xhr);
+    if (xhr.status === 400) {
+    var errors = xhr.responseJSON;
+    if (errors && errors.errors) {
+    var errorMsg = '';
+    $.each(errors.errors, function (key, value) {
+    errorMsg += value.join(', ') + '\n';
+    });
+    showToast(errorMsg || 'Validation error!', true);
+    } else {
+    showToast('Validation error! Please check your inputs.', true);
+    }
+    } else {
+    showToast('Server error! Please try again.', true);
+    }
+    }
+    });
+    });
+    });
+</script>

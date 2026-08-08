@@ -1,0 +1,310 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- ============================================ -->
+<!-- PAGE HEADER -->
+<!-- ============================================ -->
+<div class="page-header">
+    <div class="header-left">
+        <h2><i class="fas fa-th-large"></i> Dashboard</h2>
+        <p class="text-muted">Welcome back, Admin! Here's what's happening today.</p>
+    </div>
+    <div class="header-right">
+        <button class="btn btn-primary" onclick="refreshData()">
+            <i class="fas fa-sync"></i> Refresh
+        </button>
+        <button class="btn btn-success">
+            <i class="fas fa-download"></i> Export
+        </button>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- STATS CARDS -->
+<!-- ============================================ -->
+<div class="stats-grid">
+    <!-- Card 1 -->
+    <div class="stat-card">
+        <div class="stat-icon blue">
+            <i class="fas fa-users"></i>
+        </div>
+        <div class="stat-info">
+            <h3>1,245</h3>
+            <p>Total Users</p>
+            <span class="badge-up"><i class="fas fa-arrow-up"></i> 12%</span>
+        </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="stat-card">
+        <div class="stat-icon green">
+            <i class="fas fa-box"></i>
+        </div>
+        <div class="stat-info">
+            <h3>856</h3>
+            <p>Total Products</p>
+            <span class="badge-up"><i class="fas fa-arrow-up"></i> 8%</span>
+        </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="stat-card">
+        <div class="stat-icon orange">
+            <i class="fas fa-shopping-cart"></i>
+        </div>
+        <div class="stat-info">
+            <h3>432</h3>
+            <p>Total Orders</p>
+            <span class="badge-down"><i class="fas fa-arrow-down"></i> 3%</span>
+        </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="stat-card">
+        <div class="stat-icon purple">
+            <i class="fas fa-dollar-sign"></i>
+        </div>
+        <div class="stat-info">
+            <h3>$45,200</h3>
+            <p>Total Revenue</p>
+            <span class="badge-up"><i class="fas fa-arrow-up"></i> 23%</span>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- CHARTS ROW -->
+<!-- ============================================ -->
+<div class="charts-row">
+    <!-- Revenue Chart -->
+    <div class="card">
+        <div class="card-header">
+            <h3><i class="fas fa-chart-line"></i> Revenue Overview</h3>
+            <select class="form-select-sm">
+                <option>This Month</option>
+                <option>Last Month</option>
+                <option>This Year</option>
+            </select>
+        </div>
+        <div class="card-body">
+            <canvas id="revenueChart" height="280"></canvas>
+        </div>
+    </div>
+
+    <!-- User Distribution -->
+    <div class="card">
+        <div class="card-header">
+            <h3><i class="fas fa-pie-chart"></i> User Distribution</h3>
+        </div>
+        <div class="card-body">
+            <canvas id="userChart" height="280"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- RECENT ORDERS & ACTIVE USERS -->
+<!-- ============================================ -->
+<div class="dashboard-grid">
+    <!-- Recent Orders Table -->
+    <div class="card">
+        <div class="card-header">
+            <h3><i class="fas fa-clock"></i> Recent Orders</h3>
+            <a href="#" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <span class="avatar-sm">J</span> John Doe
+                            </td>
+                            <td>$120.00</td>
+                            <td>Jan 15, 2026</td>
+                            <td><span class="status-badge completed">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="avatar-sm">S</span> Sarah Ali
+                            </td>
+                            <td>$85.50</td>
+                            <td>Jan 14, 2026</td>
+                            <td><span class="status-badge pending">Pending</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="avatar-sm">M</span> Mike Khan
+                            </td>
+                            <td>$200.00</td>
+                            <td>Jan 13, 2026</td>
+                            <td><span class="status-badge cancelled">Cancelled</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="avatar-sm">E</span> Emma Lee
+                            </td>
+                            <td>$150.00</td>
+                            <td>Jan 12, 2026</td>
+                            <td><span class="status-badge completed">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="avatar-sm">A</span> Alex Shah
+                            </td>
+                            <td>$95.00</td>
+                            <td>Jan 11, 2026</td>
+                            <td><span class="status-badge pending">Pending</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Users List -->
+    <div class="card">
+        <div class="card-header">
+            <h3><i class="fas fa-user-check"></i> Active Users</h3>
+            <a href="#" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="card-body">
+            <ul class="user-list">
+                <li>
+                    <div class="user-avatar">A</div>
+                    <div class="user-info">
+                        <h4>Ali Khan</h4>
+                        <p>ali@email.com</p>
+                    </div>
+                    <span class="user-status online"><i class="fas fa-circle"></i> Online</span>
+                </li>
+                <li>
+                    <div class="user-avatar">B</div>
+                    <div class="user-info">
+                        <h4>Bilal Ahmed</h4>
+                        <p>bilal@email.com</p>
+                    </div>
+                    <span class="user-status online"><i class="fas fa-circle"></i> Online</span>
+                </li>
+                <li>
+                    <div class="user-avatar">C</div>
+                    <div class="user-info">
+                        <h4>Charlie Brown</h4>
+                        <p>charlie@email.com</p>
+                    </div>
+                    <span class="user-status offline"><i class="fas fa-circle"></i> Offline</span>
+                </li>
+                <li>
+                    <div class="user-avatar">D</div>
+                    <div class="user-info">
+                        <h4>David Smith</h4>
+                        <p>david@email.com</p>
+                    </div>
+                    <span class="user-status online"><i class="fas fa-circle"></i> Online</span>
+                </li>
+                <li>
+                    <div class="user-avatar">E</div>
+                    <div class="user-info">
+                        <h4>Eva Martinez</h4>
+                        <p>eva@email.com</p>
+                    </div>
+                    <span class="user-status online"><i class="fas fa-circle"></i> Online</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SCRIPTS -->
+<!-- ============================================ -->
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        $(document).ready(function() {
+        // ===== Revenue Chart =====
+        const ctx1 = document.getElementById('revenueChart').getContext('2d');
+        new Chart(ctx1, {
+        type: 'line',
+        data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        datasets: [{
+        label: 'Revenue',
+        data: [12000, 19000, 15000, 25000, 22000, 30000],
+        borderColor: '#3498db',
+        backgroundColor: 'rgba(52, 152, 219, 0.1)',
+        tension: 0.4,
+        fill: true
+        }]
+        },
+        options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+        legend: { display: false }
+        },
+        scales: {
+        y: {
+        beginAtZero: true,
+        ticks: {
+        callback: function(value) {
+        return '$' + value.toLocaleString();
+        }
+        }
+        }
+        }
+        }
+        });
+
+        // ===== User Distribution Chart =====
+        const ctx2 = document.getElementById('userChart').getContext('2d');
+        new Chart(ctx2, {
+        type: 'doughnut',
+        data: {
+        labels: ['Active', 'Inactive', 'New'],
+        datasets: [{
+        data: [65, 20, 15],
+        backgroundColor: ['#2ecc71', '#e74c3c', '#3498db'],
+        borderWidth: 0
+        }]
+        },
+        options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+        legend: {
+        position: 'bottom',
+        labels: {
+        padding: 15,
+        usePointStyle: true
+        }
+        }
+        }
+        }
+        });
+        });
+
+        // ===== Refresh Function =====
+        function refreshData() {
+        const btn = document.querySelector('.btn-primary');
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Refreshing...';
+        btn.disabled = true;
+
+        setTimeout(() => {
+        btn.innerHTML = '<i class="fas fa-sync"></i> Refresh';
+        btn.disabled = false;
+        alert('Data Refreshed Successfully!');
+        }, 1500);
+        }
+    </script>
+}

@@ -1,0 +1,301 @@
+﻿@model DashboardDesign.Models.AddRoomModel
+
+@{
+    ViewData["Title"] = "Add New Room";
+}
+
+
+<style>
+
+    .content-header {
+        margin-bottom: 20px;
+    }
+
+    .page-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: #2c3e50;
+    }
+
+    .page-subtitle {
+        font-size: 14px;
+        color: #8492a6;
+    }
+
+
+    .form-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 30px 32px;
+        box-shadow: 0 2px 10px rgba(0,0,0,.06);
+    }
+
+
+    .form-section-title {
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #3b7ddd;
+        margin-bottom: 16px;
+    }
+
+
+    .form-control {
+        border: 1px solid #e1e5eb;
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-size: 14px;
+        background: #fafbfc;
+    }
+
+
+        .form-control:focus {
+            border-color: #3b7ddd;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(59,125,221,.15);
+        }
+
+
+    .form-label {
+        font-size: 14px;
+        font-weight: 500;
+        color: #445069;
+    }
+
+
+    .required-field::after {
+        content: " *";
+        color: red;
+    }
+
+
+    .field-note {
+        font-size: 12px;
+        color: #8492a6;
+    }
+
+
+    .form-actions {
+        margin-top: 20px;
+        display: flex;
+        gap: 10px;
+    }
+
+
+    .btn {
+        border-radius: 8px;
+        padding: 9px 24px;
+    }
+
+
+    .toast-container {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 9999;
+    }
+
+
+    .toast-custom {
+        background: #28a745;
+        color: white;
+        padding: 15px 25px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+    }
+
+
+        .toast-custom.error {
+            background: #dc3545;
+        }
+
+</style>
+
+
+
+<div class="content-header">
+
+    <h4 class="page-title">
+        Add New Room
+    </h4>
+
+    <p class="page-subtitle">
+        Fill in the details below to register a new Room
+    </p>
+
+</div>
+
+
+
+<div class="form-card">
+
+
+    <form id="classForm">
+
+
+        <div asp-validation-summary="All"
+             class="text-danger mb-3"></div>
+
+        <div class="form-section-title">
+
+            <i class="fas fa-chalkboard me-1"></i>
+            Rooms Information
+
+        </div>
+
+
+
+        <div class="row">
+
+
+          
+
+
+
+
+            <div class="col-md-6 mb-3">
+
+
+                <label class="form-label required-field">
+                    Room Name
+                </label>
+
+
+                <input asp-for="r_Name"
+                       class="form-control"
+                       placeholder="Enter School Rooms" />
+
+
+                <span asp-validation-for="r_Name"
+                      class="text-danger"></span>
+
+
+                <div class="field-note">
+                    Full name of Room
+                </div>
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+
+        <hr />
+
+
+
+        <div class="form-actions">
+
+
+            <button type="submit"
+                    class="btn btn-primary">
+
+                <i class="fas fa-save me-1"></i>
+                Save Class
+
+            </button>
+            <button type="button"
+                    onclick="resetForm()"
+                    class="btn btn-light border">
+
+                <i class="fas fa-undo me-1"></i>
+                Reset
+            </button>
+            <a asp-controller="AddRoom"
+               asp-action="AllRoom"
+               class="btn btn-secondary">
+                <i class="fas fa-arrow-left me-1"></i>
+                Back To List
+            </a>
+        </div>
+    </form>
+</div>
+<div id="toastContainer"
+     class="toast-container">
+</div>
+<script>
+    $(document).ready(function(){
+    function showToast(message,error=false)
+    {
+        let div=document.createElement("div");
+        div.className="toast-custom "+(error?"error":"");
+        div.innerHTML=message;
+        document
+        .getElementById("toastContainer")
+        .appendChild(div);
+        setTimeout(()=>{
+            div.remove();
+        },3000);
+    }
+    window.resetForm=function()
+    {
+        $("#classForm")[0].reset();
+    }
+    $("#classForm").submit(function(e)
+    {
+    e.preventDefault();
+    let formData=new FormData(this);
+
+
+
+    $.ajax({
+
+        url:"/Room/AddRoom",
+
+        type:"POST",
+
+        data:formData,
+
+        processData:false,
+
+        contentType:false,
+
+
+        success:function(response)
+        {
+
+
+            if(response.success)
+            {
+
+                showToast(response.message);
+
+                $("#classForm")[0].reset();
+
+            }
+            else
+            {
+
+                showToast(response.message,true);
+
+            }
+
+
+        },
+
+
+        error:function()
+        {
+
+            showToast(
+            "Server Error!",
+            true);
+
+        }
+
+
+
+    });
+
+
+    });
+
+
+
+    });
+
+</script>

@@ -1,0 +1,417 @@
+﻿@model DashboardDesign.Models.FeeReceiptModel
+
+@{
+    ViewData["Title"] = "Fee Receipt";
+    Layout = null;
+}
+
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <title>Fee Receipt</title>
+
+
+    <style>
+
+            body {
+                font-family: Arial, sans-serif;
+                background: #f5f5f5;
+            }
+
+
+            .receipt-box {
+                width: 800px;
+                margin: 30px auto;
+                background: white;
+                padding: 30px;
+                border: 1px solid #ddd;
+            }
+
+
+            .header {
+                text-align: center;
+                border-bottom: 2px solid #000;
+                padding-bottom: 15px;
+            }
+
+
+                .header h1 {
+                    margin: 0;
+                    font-size: 28px;
+                }
+
+
+                .header h3 {
+                    margin: 5px 0;
+                }
+
+
+
+
+            .info-table,
+            .fee-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+            }
+
+
+
+                .info-table td {
+                    padding: 8px;
+                }
+
+
+
+                .fee-table th,
+                .fee-table td {
+                    border: 1px solid #000;
+                    padding: 10px;
+                    text-align: center;
+                }
+
+
+
+            .total {
+                font-size: 18px;
+                font-weight: bold;
+            }
+
+
+
+            .footer {
+                margin-top: 40px;
+                display: flex;
+                justify-content: space-between;
+            }
+
+
+
+            .print-btn {
+                text-align: center;
+                margin-top: 20px;
+            }
+
+
+            button {
+                padding: 10px 25px;
+                background: #007bff;
+                color: white;
+                border: none;
+                cursor: pointer;
+            }
+
+
+
+            @@media print {
+                .print-btn {
+                    display: none;
+                }
+
+
+                body {
+                    background: white;
+                }
+            }
+
+    </style>
+
+
+</head>
+
+
+<body>
+
+
+    <div class="receipt-box">
+
+
+
+        <div class="header">
+
+            <h1>
+                School Management System
+            </h1>
+
+
+            <h3>
+                Fee Payment Receipt
+            </h3>
+
+
+            <p>
+                Receipt No :
+                <b>
+                    @Model.ReceiptNo
+                </b>
+            </p>
+
+
+        </div>
+
+
+
+
+
+        <table class="info-table">
+
+
+            <tr>
+
+                <td>
+                    <b>Student Name</b>
+                </td>
+
+                <td>
+                    @Model.StudentName
+                </td>
+
+
+                <td>
+                    <b>Registration No</b>
+                </td>
+
+                <td>
+                    @Model.RegistrationNumber
+                </td>
+
+
+            </tr>
+
+
+
+
+            <tr>
+
+                <td>
+                    <b>Class</b>
+                </td>
+
+                <td>
+                    @Model.ClassName
+                </td>
+
+
+                <td>
+                    <b>Payment Date</b>
+                </td>
+
+                <td>
+                    @Model.PaymentDate.ToString("dd-MM-yyyy")
+                </td>
+
+
+            </tr>
+
+
+
+            <tr>
+
+                <td>
+                    <b>Fee Month</b>
+                </td>
+
+                <td>
+                    @Model.Month / @Model.Year
+                </td>
+
+
+                <td>
+                    <b>Payment Method</b>
+                </td>
+
+                <td>
+                    @Model.PaymentMethod
+                </td>
+
+
+            </tr>
+
+
+
+        </table>
+
+
+
+
+
+
+        <table class="fee-table">
+
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Description
+                    </th>
+
+
+                    <th>
+                        Amount
+                    </th>
+
+
+                </tr>
+
+            </thead>
+
+
+
+            <tbody>
+
+
+                <tr>
+
+                    <td>
+                        Total Fee
+                    </td>
+
+                    <td>
+                        @Model.TotalAmount.ToString("N2")
+                    </td>
+
+                </tr>
+
+
+
+
+                <tr>
+
+                    <td>
+                        Discount
+                    </td>
+
+                    <td>
+                        @Model.DiscountAmount.ToString("N2")
+                    </td>
+
+                </tr>
+
+
+
+
+                <tr>
+
+                    <td>
+                        Fine
+                    </td>
+
+                    <td>
+                        @Model.FineAmount.ToString("N2")
+                    </td>
+
+                </tr>
+
+
+
+
+                <tr>
+
+                    <td>
+                        Net Amount
+                    </td>
+
+                    <td class="total">
+                        @Model.NetAmount.ToString("N2")
+                    </td>
+
+                </tr>
+
+
+
+
+                <tr>
+
+                    <td>
+                        Paid Amount
+                    </td>
+
+                    <td class="total">
+                        @Model.PaidAmount.ToString("N2")
+                    </td>
+
+                </tr>
+
+
+
+
+                <tr>
+
+                    <td>
+                        Remaining Amount
+                    </td>
+
+                    <td class="total">
+                        @Model.RemainingAmount.ToString("N2")
+                    </td>
+
+                </tr>
+
+
+
+            </tbody>
+
+
+        </table>
+
+
+
+
+
+
+
+        <div class="footer">
+
+
+            <div>
+
+                Received By:
+
+                ________________
+
+
+            </div>
+
+
+
+            <div>
+
+                Parent Signature:
+
+                ________________
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <div class="print-btn">
+
+            <button onclick="window.print()">
+                Print Receipt
+            </button>
+
+
+        </div>
+
+
+
+    </div>
+
+
+</body>
+
+</html>

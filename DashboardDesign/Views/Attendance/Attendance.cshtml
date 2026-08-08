@@ -1,0 +1,711 @@
+﻿@model List<DashboardDesign.Models.AttendanceGridModel>
+
+@{
+    ViewData["Title"] = "Attendance";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        body {
+        background: #f5f7fb;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .content-wrapper {
+        padding: 20px 25px;
+        max-width: 1400px;
+        margin: 0 auto;
+        }
+
+        .page-header {
+        background: white;
+        padding: 20px 25px;
+        border-radius: 12px;
+        border: 1px solid #e9edf4;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 8px rgba(0,0,0,.04);
+        }
+
+        .page-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 2px;
+        }
+
+        .page-subtitle {
+        color: #64748b;
+        font-size: 14px;
+        font-weight: 400;
+        margin: 0;
+        }
+
+        .page-title i {
+        color: #3b82f6;
+        margin-right: 10px;
+        }
+
+        .card-box {
+        background: white;
+        padding: 20px 25px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,.04);
+        margin-bottom: 20px;
+        border: 1px solid #e9edf4;
+        }
+
+        label {
+        font-size: 12px;
+        font-weight: 600;
+        color: #475569;
+        margin-bottom: 4px;
+        display: block;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        }
+
+        .form-control, .form-select {
+        height: 38px;
+        border-radius: 8px;
+        border: 1px solid #d1d9e6;
+        font-size: 13px;
+        }
+
+        .form-control:disabled, .form-select:disabled {
+        background: #f1f5f9;
+        color: #94a3b8;
+        }
+
+        .btn-primary-custom {
+        background: #3b82f6;
+        color: white;
+        border: none;
+        padding: 8px 25px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 13px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        height: 38px;
+        }
+
+        .btn-primary-custom:hover {
+        background: #2563eb;
+        color: white;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(59,130,246,0.3);
+        }
+
+        .btn-primary-custom i {
+        margin-right: 6px;
+        }
+
+        .btn-bulk {
+        padding: 8px 18px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 13px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        border: none;
+        color: white;
+        margin-right: 8px;
+        margin-bottom: 8px;
+        }
+
+        .btn-bulk i {
+        margin-right: 6px;
+        }
+
+        .btn-present {
+        background: #22c55e;
+        }
+
+        .btn-present:hover {
+        background: #16a34a;
+        color: white;
+        }
+
+        .btn-absent {
+        background: #ef4444;
+        }
+
+        .btn-absent:hover {
+        background: #dc2626;
+        color: white;
+        }
+
+        .btn-leave {
+        background: #f59e0b;
+        }
+
+        .btn-leave:hover {
+        background: #d97706;
+        color: white;
+        }
+
+        .btn-late {
+        background: #8b5cf6;
+        }
+
+        .btn-late:hover {
+        background: #7c3aed;
+        color: white;
+        }
+
+        .btn-save {
+        background: #1e293b;
+        color: white;
+        border: none;
+        padding: 10px 30px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        }
+
+        .btn-save:hover {
+        background: #0f172a;
+        color: white;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(15,23,42,0.3);
+        }
+
+        .btn-save:disabled {
+        background: #94a3b8;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+        }
+
+        .table-card {
+        background: white;
+        padding: 18px 20px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,.04);
+        border: 1px solid #e9edf4;
+        overflow-x: auto;
+        }
+
+        .table {
+        margin-bottom: 0;
+        font-size: 13px;
+        }
+
+        thead {
+        background: #f8fafc;
+        }
+
+        thead th {
+        font-size: 11px;
+        color: #475569;
+        padding: 10px 14px;
+        font-weight: 600;
+        border-bottom: 2px solid #e9edf4;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        white-space: nowrap;
+        }
+
+        tbody td {
+        padding: 8px 14px;
+        font-size: 13px;
+        color: #1e293b;
+        border-bottom: 1px solid #f1f5f9;
+        vertical-align: middle;
+        }
+
+        .status-select {
+        height: 34px;
+        border-radius: 8px;
+        border: 1px solid #d1d9e6;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 2px 10px;
+        min-width: 130px;
+        }
+
+        .status-select.st-P {
+        background: #dcfce7;
+        color: #166534;
+        border-color: #bbf7d0;
+        }
+
+        .status-select.st-A {
+        background: #fee2e2;
+        color: #991b1b;
+        border-color: #fecaca;
+        }
+
+        .status-select.st-L {
+        background: #fef3c7;
+        color: #92400e;
+        border-color: #fde68a;
+        }
+
+        .status-select.st-LT {
+        background: #ede9fe;
+        color: #5b21b6;
+        border-color: #ddd6fe;
+        }
+
+        .remarks-input {
+        height: 34px;
+        border-radius: 8px;
+        border: 1px solid #d1d9e6;
+        font-size: 12px;
+        min-width: 160px;
+        }
+
+        .record-count {
+        font-size: 12px;
+        color: #94a3b8;
+        }
+
+        .loading-spinner {
+        text-align: center;
+        padding: 40px 0;
+        color: #94a3b8;
+        }
+
+        .loading-spinner i {
+        font-size: 28px;
+        margin-bottom: 8px;
+        display: block;
+        }
+
+        .no-data {
+        text-align: center;
+        padding: 30px 0;
+        color: #94a3b8;
+        font-size: 14px;
+        }
+
+        .no-data i {
+        font-size: 35px;
+        display: block;
+        margin-bottom: 10px;
+        color: #cbd5e1;
+        }
+
+        .search-wrap {
+        position: relative;
+        }
+
+        .search-wrap i {
+        position: absolute;
+        left: 12px;
+        top: 11px;
+        color: #94a3b8;
+        font-size: 13px;
+        }
+
+        .search-wrap .form-control {
+        padding-left: 34px;
+        }
+
+        .toast-msg {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 12px 20px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        color: white;
+        box-shadow: 0 4px 12px rgba(0,0,0,.15);
+        z-index: 9999;
+        display: none;
+        }
+
+        .toast-success {
+        background: #22c55e;
+        }
+
+        .toast-error {
+        background: #ef4444;
+        }
+
+        @@media (max-width: 768px) {
+        .content-wrapper {
+        padding: 12px 15px;
+        }
+
+        .page-header {
+        padding: 15px;
+        }
+
+        .page-title {
+        font-size: 20px;
+        }
+
+        .card-box {
+        padding: 15px;
+        }
+
+        .table-card {
+        padding: 12px;
+        }
+
+        thead th, tbody td {
+        padding: 8px 10px;
+        font-size: 12px;
+        }
+
+        .btn-bulk {
+        padding: 6px 12px;
+        font-size: 12px;
+        }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toastMsg" class="toast-msg"></div>
+
+    <div class="content-wrapper">
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h2 class="page-title">
+                        <i class="fas fa-calendar-check"></i> Student / Teacher Attendance
+                    </h2>
+                    <p class="page-subtitle">
+                        <i class="fas fa-clipboard-list"></i> Mark daily attendance for a class or for teachers
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="card-box">
+            <div class="row g-2 align-items-end">
+
+                <!-- Attendance Type -->
+                <div class="col-md-3 col-6">
+                    <label><i class="fas fa-users"></i> Attendance Type</label>
+                    <select id="AttendanceType" class="form-select" onchange="ChangeAttendanceType()">
+                        <option value="Student">Student</option>
+                        <option value="Teacher">Teacher</option>
+                    </select>
+                </div>
+
+                <!-- Date -->
+                <div class="col-md-3 col-6">
+                    <label><i class="fas fa-calendar-day"></i> Attendance Date</label>
+                    <input type="date" id="AttendanceDate" class="form-control" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                </div>
+
+                <!-- Class -->
+                <div class="col-md-3 col-6">
+                    <label><i class="fas fa-school"></i> Class</label>
+                    <select id="ClassID" class="form-select">
+                        <option value="">Select Class</option>
+                        @foreach (var item in ViewBag.ClassList)
+                        {
+                            <option value="@item.Value">@item.Text</option>
+                        }
+                    </select>
+                </div>
+
+                <!-- Section -->
+                <div class="col-md-2 col-6">
+                    <label><i class="fas fa-layer-group"></i> Section</label>
+                    <select id="SectionID" class="form-select">
+                        <option value="">Select Section</option>
+                        @foreach (var item in ViewBag.SectionList)
+                        {
+                            <option value="@item.Value">@item.Text</option>
+                        }
+                    </select>
+                </div>
+
+                <!-- Load Button -->
+                <div class="col-md-1 col-12">
+                    <label>&nbsp;</label>
+                    <button class="btn-primary-custom w-100" onclick="LoadAttendance()">
+                        <i class="fas fa-search"></i> Load
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Grid Section -->
+        <div class="table-card">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap mb-3">
+                <h5 class="mb-0" style="font-weight: 600; color: #1e293b; font-size: 15px;">
+                    <i class="fas fa-table" style="color: #3b82f6;"></i> Attendance Sheet
+                </h5>
+                <span class="record-count" id="recordCount"></span>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <div class="search-wrap">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchBox" class="form-control" placeholder="Search by name or roll no..." onkeyup="SearchAttendance()" />
+                    </div>
+                </div>
+            </div>
+
+            <div style="overflow-x:auto;">
+                <table class="table table-hover" id="attendanceTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Roll No</th>
+                            <th>Name</th>
+                            <th>Status</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="5" class="no-data">
+                                <i class="fas fa-clipboard-list"></i>
+                                Select filters and click Load to mark attendance
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <hr style="border-color:#f1f5f9; margin: 18px 0;" />
+
+            <div>
+                <button class="btn-bulk btn-present" onclick="MarkAll('P')">
+                    <i class="fas fa-check-circle"></i> Mark All Present
+                </button>
+                <button class="btn-bulk btn-absent" onclick="MarkAll('A')">
+                    <i class="fas fa-times-circle"></i> Mark All Absent
+                </button>
+                <button class="btn-bulk btn-leave" onclick="MarkAll('L')">
+                    <i class="fas fa-door-open"></i> Mark All Leave
+                </button>
+                <button class="btn-bulk btn-late" onclick="MarkAll('LT')">
+                    <i class="fas fa-clock"></i> Mark All Late
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Save Section -->
+        <div class="card-box text-end">
+            <button class="btn-save" id="saveBtn" onclick="SaveAttendance()">
+                <i class="fas fa-save"></i> Save Attendance
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+
+        // =============================================
+        // TOAST HELPER
+        // =============================================
+        function showToast(message, type) {
+        var el = $('#toastMsg');
+        el.removeClass('toast-success toast-error').addClass(type === 'error' ? 'toast-error' : 'toast-success');
+        el.text(message).fadeIn(150);
+        setTimeout(function () { el.fadeOut(300); }, 2500);
+        }
+
+        // =============================================
+        // ATTENDANCE TYPE TOGGLE
+        // =============================================
+        function ChangeAttendanceType() {
+        var type = $("#AttendanceType").val();
+
+        if (type == "Teacher") {
+        $("#ClassID").prop("disabled", true).val("");
+        $("#SectionID").prop("disabled", true).val("");
+        } else {
+        $("#ClassID").prop("disabled", false);
+        $("#SectionID").prop("disabled", false);
+        }
+        }
+
+        // =============================================
+        // STATUS BADGE COLORING
+        // =============================================
+        function colorizeStatus(select) {
+        $(select).removeClass('st-P st-A st-L st-LT');
+        $(select).addClass('st-' + $(select).val());
+        }
+
+        // =============================================
+        // LOAD ATTENDANCE
+        // =============================================
+        function LoadAttendance() {
+
+        var type = $("#AttendanceType").val();
+        var date = $("#AttendanceDate").val();
+        var classId = $("#ClassID").val();
+
+        if (!date) {
+        $("#attendanceTable tbody").html('<tr><td colspan="5" class="no-data"><i class="fas fa-exclamation-circle"></i>Please select a date</td></tr>');
+        return;
+        }
+
+        if (type == "Student" && !classId) {
+        $("#attendanceTable tbody").html('<tr><td colspan="5" class="no-data"><i class="fas fa-exclamation-circle"></i>Please select a class</td></tr>');
+        return;
+        }
+
+        $("#attendanceTable tbody").html('<tr><td colspan="5" class="loading-spinner"><i class="fas fa-spinner fa-spin"></i>Loading attendance...</td></tr>');
+        $("#recordCount").text('');
+
+        $.ajax({
+
+        url: '/Attendance/LoadAttendance',
+        type: 'GET',
+        data: {
+        attendanceType: type,
+        classId: classId || 0,
+        attendanceDate: date
+        },
+
+        success: function (data) {
+
+        if (!Array.isArray(data) || data.length === 0) {
+        $("#attendanceTable tbody").html('<tr><td colspan="5" class="no-data"><i class="fas fa-inbox"></i>No records found</td></tr>');
+        $("#recordCount").text('0 records');
+        return;
+        }
+
+        var html = "";
+
+        $.each(data, function (i, item) {
+
+        html += `
+        <tr>
+        <td>${item.personID}</td>
+        <td>${item.rollNumber ?? ''}</td>
+        <td>${item.name}</td>
+        <td>
+        <select class="status status-select" onchange="colorizeStatus(this)">
+        <option value="P" ${item.status == "P" ? "selected" : ""}>Present</option>
+        <option value="A" ${item.status == "A" ? "selected" : ""}>Absent</option>
+        <option value="L" ${item.status == "L" ? "selected" : ""}>Leave</option>
+        <option value="LT" ${item.status == "LT" ? "selected" : ""}>Late</option>
+        </select>
+        </td>
+        <td>
+        <input type="text" class="remarks remarks-input" value="${item.remarks ?? ''}" placeholder="Optional remarks" />
+        </td>
+        </tr>
+        `;
+
+        });
+
+        $("#attendanceTable tbody").html(html);
+        $("#recordCount").text(data.length + ' records');
+
+        // Apply initial coloring to every status select
+        $(".status-select").each(function () { colorizeStatus(this); });
+
+        },
+
+        error: function (xhr, status, error) {
+        $("#attendanceTable tbody").html('<tr><td colspan="5" class="no-data"><i class="fas fa-exclamation-triangle" style="color:#ef4444;"></i>Error loading attendance<br><small>' + error + '</small><br><br><button class="btn-primary-custom" onclick="LoadAttendance()"><i class="fas fa-redo"></i> Retry</button></td></tr>');
+        $("#recordCount").text('');
+        }
+
+        });
+
+        }
+
+        // =============================================
+        // MARK ALL
+        // =============================================
+        function MarkAll(status) {
+        $(".status").val(status).each(function () { colorizeStatus(this); });
+        }
+
+        // =============================================
+        // SEARCH
+        // =============================================
+        function SearchAttendance() {
+        var value = $("#searchBox").val().toLowerCase();
+
+        $("#attendanceTable tbody tr").filter(function () {
+        $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+        });
+        }
+
+        // =============================================
+        // SAVE ATTENDANCE
+        // =============================================
+        function SaveAttendance() {
+
+        var rows = $("#attendanceTable tbody tr");
+
+        if (rows.length === 0 || rows.first().find("td").length < 5 || rows.first().hasClass('no-data')) {
+        showToast('No attendance data to save', 'error');
+        return;
+        }
+
+        var details = [];
+
+        rows.each(function () {
+        details.push({
+        PersonID: $(this).find("td:eq(0)").text().trim(),
+        Status: $(this).find(".status").val(),
+        Remarks: $(this).find(".remarks").val()
+        });
+        });
+
+        var model = {
+        AttendanceType: $("#AttendanceType").val(),
+        AttendanceDate: $("#AttendanceDate").val(),
+        ClassID: $("#ClassID").val() || null,
+        SectionID: $("#SectionID").val() || null,
+        AttendanceData: details
+        };
+
+        var btn = $("#saveBtn");
+        btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Saving...');
+
+        $.ajax({
+
+        url: '/Attendance/SaveAttendance',
+        type: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify(model),
+
+        success: function (res) {
+        showToast(res.message || 'Attendance saved successfully', 'success');
+        },
+
+        error: function () {
+        showToast('Attendance save failed', 'error');
+        },
+
+        complete: function () {
+        btn.prop('disabled', false).html('<i class="fas fa-save"></i> Save Attendance');
+        }
+
+        });
+
+        }
+
+    </script>
+
+</body>
+</html>

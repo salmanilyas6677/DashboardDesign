@@ -1,0 +1,669 @@
+﻿@model List<DashboardDesign.Models.LiveClassMonitorViewModel>
+
+@{
+    ViewData["Title"] = "Live Class Monitor";
+
+   
+       var classList = ViewBag.ClassList as IEnumerable<string>
+                    ?? Enumerable.Empty<string>();
+}
+
+
+<style>
+
+    .content-wrapper {
+        padding: 24px;
+        background: #f5f7fb;
+        min-height: 100vh;
+    }
+
+
+    /* Header */
+
+    .page-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: #1e293b;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+        .page-title i {
+            color: #2563eb;
+        }
+
+
+    /* Card */
+
+    .monitor-card {
+        background: #fff;
+        border-radius: 14px;
+        padding: 20px;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 4px 15px rgba(0,0,0,.05);
+    }
+
+
+
+    /* Status Cards */
+
+
+    .top-box {
+        display: flex;
+        gap: 18px;
+        margin-bottom: 22px;
+        flex-wrap: wrap;
+    }
+
+
+    .status-card {
+        flex: 1;
+        min-width: 180px;
+        background: white;
+        padding: 16px 20px;
+        border-radius: 12px;
+        border: 1px solid #e5e7eb;
+        transition: .2s;
+    }
+
+
+        .status-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,.08);
+        }
+
+
+        .status-card h3 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+
+
+        .status-card span {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+
+        .status-card.running {
+            border-left: 5px solid #22c55e;
+        }
+
+        .status-card.upcoming {
+            border-left: 5px solid #f59e0b;
+        }
+
+        .status-card.completed {
+            border-left: 5px solid #ef4444;
+        }
+
+
+
+    /* Filters */
+
+
+    .filter-bar {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 18px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+
+    .search-wrapper {
+        position: relative;
+    }
+
+
+
+        .search-wrapper i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+        }
+
+
+
+    .search-input {
+        width: 320px;
+        height: 40px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        padding-left: 42px;
+        font-size: 14px;
+    }
+
+
+
+        .search-input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,.15);
+        }
+
+
+
+    .filter-select {
+        height: 40px;
+        min-width: 160px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        padding: 0 12px;
+        background: white;
+        font-size: 14px;
+    }
+
+
+
+    /* Table */
+
+
+    .table-responsive {
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+
+
+    table {
+        margin: 0 !important;
+        width: 100%;
+    }
+
+
+
+    thead {
+        background: #f8fafc;
+    }
+
+
+        thead th {
+            padding: 11px !important;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #475569;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+
+
+    tbody td {
+        padding: 7px 10px !important;
+        height: 42px;
+        font-size: 13px;
+        color: #334155;
+        vertical-align: middle;
+    }
+
+
+
+    tbody tr {
+        transition: .2s;
+    }
+
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+
+
+    .running-row {
+        background: #f0fdf4 !important;
+    }
+
+
+
+    /* Badges */
+
+
+    .badge-running,
+    .badge-upcoming,
+    .badge-completed {
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+
+    .badge-running {
+        background: #dcfce7;
+        color: #16a34a;
+    }
+
+
+    .badge-upcoming {
+        background: #fef3c7;
+        color: #d97706;
+    }
+
+
+    .badge-completed {
+        background: #fee2e2;
+        color: #dc2626;
+    }
+
+
+
+    .time-box {
+        font-weight: 600;
+        color: #475569;
+    }
+
+
+
+    .no-data td {
+        text-align: center;
+        padding: 30px !important;
+        color: #94a3b8;
+    }
+
+
+
+
+    @@media(max-width:900px) {
+
+        .search-input {
+            width: 100%;
+        }
+
+
+        .filter-bar {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+
+        .filter-select {
+            width: 100%;
+        }
+    }
+</style>
+
+
+
+<div class="content-wrapper">
+
+
+    <div class="mb-4">
+
+        <h3 class="page-title">
+
+            <i class="fas fa-tv"></i>
+
+            Live Class Monitor
+
+        </h3>
+
+
+        <p class="text-muted">
+
+            Current running and upcoming lectures monitoring
+
+        </p>
+
+
+    </div>
+
+
+
+    <div class="monitor-card">
+
+
+        <div class="top-box">
+
+
+            <div class="status-card running">
+
+                <h3 id="runningCount">
+                    @Model.Count(x=>x.Status=="Running")
+                </h3>
+
+                <span>
+                    <i class="fas fa-play-circle text-success"></i>
+                    Running Classes
+                </span>
+
+            </div>
+
+
+
+            <div class="status-card upcoming">
+
+                <h3 id="upcomingCount">
+                    @Model.Count(x=>x.Status=="Upcoming")
+                </h3>
+
+                <span>
+                    <i class="fas fa-clock text-warning"></i>
+                    Upcoming Classes
+                </span>
+
+            </div>
+
+
+
+
+            <div class="status-card completed">
+
+                <h3 id="completedCount">
+                    @Model.Count(x=>x.Status=="Completed")
+                </h3>
+
+                <span>
+                    <i class="fas fa-check-circle text-danger"></i>
+                    Completed Classes
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <div class="filter-bar">
+
+
+            <div class="search-wrapper">
+
+                <i class="fas fa-search"></i>
+
+                <input id="monitorSearchInput"
+                       class="search-input"
+                       placeholder="Search teacher, subject, class, room..." />
+
+            </div>
+
+
+
+            <select id="classFilter" class="filter-select">
+
+                <option value="">All Classes</option>
+
+                @foreach (var c in classList)
+                {
+                    <option value="@c">
+                        @c
+                    </option>
+                }
+
+            </select>
+
+
+
+            <select id="statusFilter" class="filter-select">
+
+                <option value="">All Status</option>
+
+                <option value="Running">
+                    Running
+                </option>
+
+                <option value="Upcoming">
+                    Upcoming
+                </option>
+
+                <option value="Completed">
+                    Completed
+                </option>
+
+
+            </select>
+
+
+
+        </div>
+
+        <!-- TABLE -->
+
+        <div class="table-responsive">
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Teacher ID</th>
+                        <th>Teacher</th>
+                        <th>Subject</th>
+                        <th>Class</th>
+                        <th>Section</th>
+                        <th>Room</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>Day</th>
+                        <th>Status</th>
+                        <th>Remaining</th>
+                    </tr>
+                </thead>
+
+                <tbody id="monitorTableBody">
+
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+
+                            <tr class="@(item.Status == "Running" ? "running-row" : "")"
+                                data-status="@item.Status"
+                                data-class="@item.ClassName"
+                                data-search="@($"{item.TeacherName ?? ""} {item.SubjectName ?? ""} {item.ClassName ?? ""} {item.SectionName ?? ""} {item.RoomName ?? ""} {item.Day ?? ""}")">
+
+                                <!-- TEACHER ID -->
+                                <td>@item.TeacherID</td>
+
+                                <!-- TEACHER -->
+                                <td>
+                                    <div class="fw-semibold">
+                                        @(item.TeacherName ?? "-")
+                                    </div>
+                                </td>
+
+                                <!-- SUBJECT -->
+                                <td>
+                                    <div class="fw-semibold">
+                                        @(item.SubjectName ?? "-")
+                                    </div>
+                                </td>
+
+                                <!-- CLASS -->
+                                <td>
+                                    @(item.ClassName ?? "-")
+                                </td>
+
+                                <!-- SECTION -->
+                                <td>
+                                    @(item.SectionName ?? "-")
+                                </td>
+
+                                <!-- ROOM -->
+                                <td>
+                                    @(item.RoomName ?? "-")
+                                </td>
+
+                                <!-- START TIME -->
+                                <td class="time-box">
+                                    @(item.StartTime ?? "-")
+                                </td>
+
+                                <!-- END TIME -->
+                                <td class="time-box">
+                                    @(item.EndTime ?? "-")
+                                </td>
+
+                                <!-- DAY -->
+                                <td>
+                                    @(item.Day ?? "-")
+                                </td>
+
+                                <!-- STATUS -->
+                                <td>
+                                    @if (item.Status == "Running")
+                                    {
+                                        <span class="badge-running">Running</span>
+                                    }
+                                    else if (item.Status == "Upcoming")
+                                    {
+                                        <span class="badge-upcoming">Upcoming</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge-completed">Completed</span>
+                                    }
+                                </td>
+
+                                <!-- REMAINING -->
+                                <td>
+                                    @if (item.Status == "Running")
+                                    {
+                                        <span class="badge-running">
+                                            @(item.RemainingTime ?? "")
+                                        </span>
+                                    }
+                                    else if (item.Status == "Upcoming")
+                                    {
+                                        <span class="badge-upcoming">
+                                            @(item.RemainingTime ?? "")
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge-completed">
+                                            Completed
+                                        </span>
+                                    }
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr class="no-data">
+                            <td colspan="11">
+                                No lectures found
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+    </div>
+
+</div>
+  
+<script>
+
+$(document).ready(function () {
+
+
+    function applyFilter() {
+
+
+        var searchValue = $("#monitorSearchInput")
+            .val()
+            .toLowerCase()
+            .trim();
+
+
+        var classValue = $("#classFilter")
+            .val()
+            .toLowerCase()
+            .trim();
+
+
+        var statusValue = $("#statusFilter")
+            .val()
+            .toLowerCase()
+            .trim();
+
+
+
+        $("#monitorTableBody tr").each(function () {
+
+
+            if ($(this).hasClass("no-data")) {
+                return;
+            }
+
+
+
+            var rowText = $(this)
+                .text()
+                .toLowerCase();
+
+
+
+            var rowClass = $(this)
+                .attr("data-class")
+                ?.toLowerCase() || "";
+
+
+
+            var rowStatus = $(this)
+                .attr("data-status")
+                ?.toLowerCase() || "";
+
+
+
+            var searchMatch =
+                searchValue === "" ||
+                rowText.includes(searchValue);
+
+            var classMatch =
+                classValue === "" ||
+                rowClass === classValue;
+
+            var statusMatch =
+                statusValue === "" ||
+                rowStatus === statusValue;
+
+            if(searchMatch && classMatch && statusMatch)
+            {
+                $(this).show();
+            }
+            else
+            {
+                $(this).hide();
+            }
+        });
+    }
+    // Search textbox
+    $("#monitorSearchInput").on(
+        "keyup",
+        function(){
+            applyFilter();
+        }
+    );
+    // Class dropdown
+    $("#classFilter").on(
+        "change",
+        function(){
+            applyFilter();
+        }
+    );
+    // Status dropdown
+    $("#statusFilter").on(
+        "change",
+        function(){
+            applyFilter();
+        }
+    );
+});
+</script>

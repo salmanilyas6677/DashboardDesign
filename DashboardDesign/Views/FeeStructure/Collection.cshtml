@@ -1,0 +1,1709 @@
+﻿@{
+    ViewData["Title"] = "Fee Collection";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fee Collection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        /* ===== ALL YOUR EXISTING STYLES (keep as is) ===== */
+        * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        }
+
+        body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f0f2f5;
+        padding: 20px;
+        }
+
+        :root {
+        --primary: #4f46e5;
+        --success: #22c55e;
+        --danger: #ef4444;
+        --warning: #f59e0b;
+        --gray-100: #f1f5f9;
+        --gray-200: #e2e8f0;
+        --gray-300: #cbd5e1;
+        --gray-400: #94a3b8;
+        --gray-500: #64748b;
+        --gray-600: #475569;
+        --gray-700: #334155;
+        --gray-800: #1e293b;
+        --radius: 12px;
+        --radius-sm: 8px;
+        }
+
+        .page-header {
+        background: white;
+        padding: 18px 25px;
+        border-radius: var(--radius);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        }
+
+        .page-header .title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        }
+
+        .page-header .title i {
+        font-size: 26px;
+        color: var(--primary);
+        }
+
+        .page-header .title h2 {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--gray-800);
+        }
+
+        .page-header .title small {
+        font-size: 13px;
+        color: var(--gray-500);
+        display: block;
+        }
+
+        .page-header .date-time {
+        text-align: right;
+        color: var(--gray-600);
+        }
+
+        .page-header .date-time .time {
+        font-size: 17px;
+        font-weight: 600;
+        }
+
+        .page-header .date-time .date {
+        font-size: 12px;
+        color: var(--gray-500);
+        }
+
+        .card {
+        background: white;
+        border-radius: var(--radius);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        padding: 20px 25px;
+        margin-bottom: 20px;
+        border: 1px solid var(--gray-200);
+        }
+
+        .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid var(--gray-100);
+        }
+
+        .card-header h3 {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--gray-800);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        }
+
+        .card-header h3 i {
+        color: var(--primary);
+        }
+
+        .card-header .badge {
+        background: #eef2ff;
+        color: var(--primary);
+        padding: 4px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        }
+
+        .form-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        align-items: flex-end;
+        }
+
+        .form-group {
+        flex: 1;
+        min-width: 180px;
+        }
+
+        .form-group label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--gray-600);
+        text-transform: uppercase;
+        margin-bottom: 4px;
+        }
+
+        .form-group label i {
+        margin-right: 5px;
+        color: var(--primary);
+        }
+
+        .form-group .required::after {
+        content: " *";
+        color: var(--danger);
+        }
+
+        .form-control, .form-select {
+        width: 100%;
+        padding: 9px 14px;
+        border: 1.5px solid var(--gray-200);
+        border-radius: var(--radius-sm);
+        font-size: 14px;
+        transition: 0.3s;
+        background: white;
+        color: var(--gray-800);
+        }
+
+        .form-control:focus, .form-select:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(79,70,229,0.1);
+        }
+
+        .form-control[readonly] {
+        background: var(--gray-100);
+        cursor: not-allowed;
+        color: var(--gray-600);
+        }
+
+        .btn {
+        padding: 9px 24px;
+        border: none;
+        border-radius: var(--radius-sm);
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        transition: 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        }
+
+        .btn-primary {
+        background: var(--primary);
+        color: white;
+        }
+
+        .btn-primary:hover {
+        background: #3730a3;
+        transform: translateY(-1px);
+        }
+
+        .btn-primary:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        }
+
+        .btn-success {
+        background: var(--success);
+        color: white;
+        }
+
+        .btn-success:hover {
+        background: #16a34a;
+        transform: translateY(-1px);
+        }
+
+        .btn-success:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        }
+
+        .btn-sm {
+        padding: 5px 14px;
+        font-size: 12px;
+        height: 32px;
+        }
+
+        .btn i {
+        font-size: 14px;
+        }
+
+        /* ===== NEW: Collect Fee Card Styles ===== */
+        .collect-fee-card {
+        background: linear-gradient(135deg, #f0f7ff 0%, #e8f0fe 100%);
+        border: 2px solid var(--primary);
+        border-radius: var(--radius);
+        padding: 20px 25px;
+        margin-bottom: 20px;
+        display: none;
+        }
+
+        .collect-fee-card.active {
+        display: block;
+        animation: fadeIn 0.3s ease;
+        }
+
+        .collect-fee-card .card-header {
+        border-bottom-color: var(--primary);
+        }
+
+        .collect-fee-card .card-header h3 {
+        color: var(--primary);
+        }
+
+        .collect-fee-card .card-header h3 i {
+        color: var(--primary);
+        }
+
+        .collect-fee-card .form-row {
+        gap: 12px;
+        }
+
+        .collect-fee-card .form-group {
+        min-width: 140px;
+        }
+
+        .collect-fee-card .form-group label {
+        color: var(--gray-700);
+        }
+
+        .collect-fee-card .form-control,
+        .collect-fee-card .form-select {
+        background: white;
+        border-color: var(--gray-300);
+        }
+
+        .collect-fee-card .form-control:focus,
+        .collect-fee-card .form-select:focus {
+        border-color: var(--primary);
+        }
+
+        .collect-fee-card .btn-submit {
+        background: var(--primary);
+        color: white;
+        padding: 10px 30px;
+        border: none;
+        border-radius: var(--radius-sm);
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        transition: 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        justify-content: center;
+        }
+
+        .collect-fee-card .btn-submit:hover {
+        background: #3730a3;
+        transform: translateY(-1px);
+        }
+
+        .collect-fee-card .btn-submit:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        }
+
+        .collect-fee-card .btn-submit i {
+        font-size: 16px;
+        }
+
+        /* ===== Student Profile ===== */
+        .student-profile {
+        display: flex;
+        gap: 25px;
+        flex-wrap: wrap;
+        padding: 8px 0;
+        }
+
+        .student-profile .avatar {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: #eef2ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 36px;
+        color: var(--primary);
+        border: 3px solid var(--primary);
+        overflow: hidden;
+        flex-shrink: 0;
+        }
+
+        .student-profile .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        }
+
+        .student-profile .info {
+        flex: 1;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 4px 20px;
+        }
+
+        .student-profile .info .label {
+        font-size: 11px;
+        color: var(--gray-500);
+        text-transform: uppercase;
+        font-weight: 600;
+        }
+
+        .student-profile .info .value {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--gray-800);
+        }
+
+        .student-profile .info .item {
+        padding: 2px 0;
+        }
+
+        .fee-detail-box {
+        background: #f8fafc;
+        border: 1.5px solid var(--gray-200);
+        border-radius: var(--radius-sm);
+        padding: 15px 20px;
+        margin-top: 10px;
+        display: none;
+        }
+
+        .fee-detail-box.active {
+        display: block;
+        animation: fadeIn 0.3s ease;
+        }
+
+        @@keyframes fadeIn {
+        from {
+        opacity: 0;
+        transform: translateY(-10px);
+        }
+
+        to {
+        opacity: 1;
+        transform: translateY(0);
+        }
+        }
+
+        .fee-detail-box .fee-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        }
+
+        .fee-detail-box .fee-item {
+        flex: 1;
+        min-width: 120px;
+        }
+
+        .fee-detail-box .fee-item .fee-label {
+        font-size: 10px;
+        color: var(--gray-400);
+        text-transform: uppercase;
+        font-weight: 600;
+        }
+
+        .fee-detail-box .fee-item .fee-value {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--gray-800);
+        }
+
+        .fee-detail-box .fee-item .fee-value.danger {
+        color: var(--danger);
+        }
+
+        .fee-detail-box .fee-item .fee-value.success {
+        color: var(--success);
+        }
+
+        .fee-detail-box .fee-item .fee-value.warning {
+        color: var(--warning);
+        }
+
+        .status-badge {
+        padding: 4px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        }
+
+        .status-badge.active {
+        background: #d1fae5;
+        color: #059669;
+        }
+
+        .status-badge.inactive {
+        background: #fee2e2;
+        color: #dc2626;
+        }
+
+        .status-badge.pending {
+        background: #fef3c7;
+        color: #d97706;
+        }
+
+        .status-badge.partial {
+        background: #dbeafe;
+        color: #2563eb;
+        }
+
+        .status-badge.paid {
+        background: #d1fae5;
+        color: #059669;
+        }
+
+        .status-badge.overdue {
+        background: #fee2e2;
+        color: #dc2626;
+        }
+
+        .status-badge.Unpaid {
+        background: #fef3c7;
+        color: #d97706;
+        }
+
+        .status-badge.Paid {
+        background: #d1fae5;
+        color: #059669;
+        }
+
+        .status-badge.Partial {
+        background: #dbeafe;
+        color: #2563eb;
+        }
+
+        .status-badge.Overdue {
+        background: #fee2e2;
+        color: #dc2626;
+        }
+
+        .table-wrapper {
+        overflow-x: auto;
+        }
+
+        .table-wrapper table {
+        min-width: 980px;
+        }
+
+        table th:last-child, table td:last-child {
+        min-width: 270px;
+        }
+
+        table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        }
+
+        table thead th {
+        background: var(--gray-800);
+        color: white;
+        padding: 10px 14px;
+        text-align: left;
+        font-weight: 600;
+        font-size: 11px;
+        text-transform: uppercase;
+        white-space: nowrap;
+        }
+
+        table tbody td {
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--gray-200);
+        vertical-align: middle;
+        }
+
+        table tbody tr:hover td {
+        background: var(--gray-100);
+        }
+
+        table tbody tr.paid-row {
+        background: #f0fdf4;
+        }
+
+        table tbody tr.paid-row:hover td {
+        background: #dcfce7;
+        }
+
+        .payment-form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        align-items: center;
+        }
+
+        .payment-form .form-group {
+        min-width: 80px;
+        flex: 1;
+        }
+
+        .payment-form .form-group input,
+        .payment-form .form-group select {
+        padding: 5px 8px;
+        border: 1.5px solid var(--gray-200);
+        border-radius: var(--radius-sm);
+        font-size: 12px;
+        width: 100%;
+        transition: 0.3s;
+        background: white;
+        }
+
+        .payment-form .form-group input:focus,
+        .payment-form .form-group select:focus {
+        outline: none;
+        border-color: var(--primary);
+        }
+
+        .payment-form .btn-pay {
+        padding: 5px 14px;
+        background: var(--success);
+        color: white;
+        border: none;
+        border-radius: var(--radius-sm);
+        font-weight: 600;
+        font-size: 12px;
+        cursor: pointer;
+        height: 32px;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        white-space: nowrap;
+        }
+
+        .payment-form .btn-pay:hover {
+        background: #16a34a;
+        }
+
+        .payment-form .btn-pay:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        }
+
+        .payment-paid {
+        color: var(--success);
+        font-weight: 600;
+        }
+
+        .payment-paid i {
+        margin-right: 4px;
+        }
+
+        .summary-box {
+        background: var(--gray-100);
+        border-radius: var(--radius-sm);
+        padding: 15px 20px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        margin-top: 10px;
+        }
+
+        .summary-box .item {
+        flex: 1;
+        min-width: 100px;
+        }
+
+        .summary-box .item .label {
+        font-size: 11px;
+        color: var(--gray-500);
+        text-transform: uppercase;
+        font-weight: 600;
+        }
+
+        .summary-box .item .value {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--gray-800);
+        }
+
+        .summary-box .item .value.danger {
+        color: var(--danger);
+        }
+
+        .summary-box .item .value.success {
+        color: var(--success);
+        }
+
+        .summary-box .item .value.warning {
+        color: var(--warning);
+        }
+
+        .empty-state {
+        text-align: center;
+        padding: 30px 20px;
+        }
+
+        .empty-state i {
+        font-size: 48px;
+        display: block;
+        margin-bottom: 10px;
+        }
+
+        .empty-state h4 {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 4px;
+        }
+
+        .empty-state p {
+        font-size: 14px;
+        }
+
+        .empty-state.no-invoices i {
+        color: var(--gray-400);
+        }
+
+        .empty-state.no-invoices h4 {
+        color: var(--gray-600);
+        }
+
+        .empty-state.no-invoices p {
+        color: var(--gray-400);
+        }
+
+        .empty-state.all-clear i {
+        color: var(--success);
+        }
+
+        .empty-state.all-clear h4 {
+        color: var(--success);
+        }
+
+        .empty-state.all-clear p {
+        color: var(--gray-500);
+        }
+
+        .empty-state.all-clear {
+        background: #f0fdf4;
+        border-radius: var(--radius-sm);
+        border: 2px solid var(--success);
+        }
+
+        .empty-state.all-clear i {
+        color: var(--success);
+        }
+
+        .empty-state.all-clear h4 {
+        color: var(--success);
+        }
+
+        .toast-container {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        max-width: 380px;
+        width: 100%;
+        pointer-events: none;
+        }
+
+        .toast-custom {
+        background: white;
+        padding: 12px 18px;
+        border-radius: var(--radius-sm);
+        box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+        animation: slideInRight 0.4s ease;
+        pointer-events: auto;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-left: 4px solid var(--success);
+        font-weight: 500;
+        font-size: 13px;
+        color: var(--gray-800);
+        }
+
+        .toast-custom i {
+        font-size: 17px;
+        }
+
+        .toast-custom.success {
+        border-left-color: var(--success);
+        }
+
+        .toast-custom.success i {
+        color: var(--success);
+        }
+
+        .toast-custom.error {
+        border-left-color: var(--danger);
+        }
+
+        .toast-custom.error i {
+        color: var(--danger);
+        }
+
+        .toast-custom.warning {
+        border-left-color: var(--warning);
+        }
+
+        .toast-custom.warning i {
+        color: var(--warning);
+        }
+
+        @@keyframes slideInRight {
+        from {
+        transform: translateX(100%) scale(0.95);
+        opacity: 0;
+        }
+
+        to {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+        }
+        }
+
+        @@keyframes slideOutRight {
+        from {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+        }
+
+        to {
+        transform: translateX(100%) scale(0.95);
+        opacity: 0;
+        }
+        }
+
+        /* Responsive */
+        @@media (max-width: 768px) {
+        body {
+        padding: 12px;
+        }
+
+        .card {
+        padding: 15px;
+        }
+
+        .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 18px;
+        }
+
+        .page-header .date-time {
+        text-align: left;
+        width: 100%;
+        }
+
+        .student-profile {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        }
+
+        .student-profile .info {
+        grid-template-columns: 1fr 1fr;
+        }
+
+        .form-row {
+        flex-direction: column;
+        }
+
+        .form-group {
+        min-width: unset;
+        }
+
+        .payment-form {
+        flex-direction: column;
+        }
+
+        .payment-form .form-group {
+        width: 100%;
+        }
+
+        .payment-form .btn-pay {
+        width: 100%;
+        justify-content: center;
+        }
+
+        .summary-box {
+        flex-direction: column;
+        gap: 10px;
+        }
+
+        .fee-detail-box .fee-row {
+        flex-direction: column;
+        }
+
+        .toast-container {
+        top: 12px;
+        right: 12px;
+        max-width: calc(100% - 24px);
+        }
+
+        .collect-fee-card .form-row {
+        flex-direction: column;
+        }
+
+        .collect-fee-card .form-group {
+        min-width: unset;
+        }
+        }
+
+        @@media (max-width: 480px) {
+        .student-profile .info {
+        grid-template-columns: 1fr;
+        }
+
+        table thead th, table tbody td {
+        padding: 6px 8px;
+        font-size: 11px;
+        }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-header">
+        <div class="title">
+            <i class="fas fa-hand-holding-usd"></i>
+            <div>
+                <h2>Fee Collection</h2>
+                <small><i class="fas fa-building"></i> School Management System</small>
+            </div>
+        </div>
+        <div class="date-time">
+            <div class="time" id="currentTime">--:-- --</div>
+            <div class="date" id="currentDate">--/--/----</div>
+        </div>
+    </div>
+
+    <!-- ===== FILTER CARD ===== -->
+    <div class="card">
+        <div class="card-header">
+            <h3><i class="fas fa-user-graduate"></i> Select Student & Fee</h3>
+            <span class="badge"><i class="fas fa-info-circle"></i> Select Class → Fee Name → Student</span>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label class="required"><i class="fas fa-layer-group"></i> Select Class</label>
+                <select class="form-select" id="classSelect" onchange="loadFeeNames()">
+                    <option value="">-- Select Class --</option>
+                    @if (ViewBag.ClassList != null)
+                    {
+                        foreach (var cls in ViewBag.ClassList)
+                        {
+                            <option value="@cls.Value">@cls.Text</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="required"><i class="fas fa-tag"></i> Fee Name</label>
+                <select class="form-select" id="feeNameSelect" onchange="loadFeeDetails()">
+                    <option value="">-- Select Fee Name --</option>
+                </select>
+            </div>
+
+            <div class="form-group" style="flex: 2;">
+                <label class="required"><i class="fas fa-users"></i> Select Student</label>
+                <select class="form-select" id="studentSelect">
+                    <option value="">-- Select Student --</option>
+                </select>
+            </div>
+
+            <div class="form-group" style="min-width:100px; flex: 0;">
+                <button type="button" class="btn btn-primary" onclick="loadStudent()" style="width:100%;">
+                    <i class="fas fa-arrow-right"></i> Load
+                </button>
+            </div>
+        </div>
+
+        <div class="fee-detail-box" id="feeDetailBox">
+            <div class="fee-row">
+                <div class="fee-item">
+                    <div class="fee-label"><i class="fas fa-tag"></i> Fee Name</div>
+                    <div class="fee-value" id="detailFeeName">-</div>
+                </div>
+                <div class="fee-item">
+                    <div class="fee-label"><i class="fas fa-dollar-sign"></i> Amount</div>
+                    <div class="fee-value" id="detailAmount">-</div>
+                </div>
+                <div class="fee-item">
+                    <div class="fee-label"><i class="fas fa-list-ul"></i> Fee Type</div>
+                    <div class="fee-value" id="detailFeeType">-</div>
+                </div>
+                <div class="fee-item">
+                    <div class="fee-label"><i class="fas fa-calendar-alt"></i> Session</div>
+                    <div class="fee-value" id="detailSession">-</div>
+                </div>
+                <div class="fee-item">
+                    <div class="fee-label"><i class="fas fa-calendar-day"></i> Due Day</div>
+                    <div class="fee-value" id="detailDueDay">-</div>
+                </div>
+                <div class="fee-item">
+                    <div class="fee-label"><i class="fas fa-toggle-on"></i> Status</div>
+                    <div class="fee-value" id="detailStatus">-</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== STUDENT DETAILS CARD ===== -->
+    <div class="card" id="studentDetails" style="display:none;">
+        <div class="card-header">
+            <h3><i class="fas fa-user-graduate"></i> Student Details</h3>
+            <span class="badge" id="studentStatusBadge">Active</span>
+        </div>
+        <div class="student-profile" id="studentProfile"></div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- ===== NEW: COLLECT NEW FEE CARD ===== -->
+    <!-- ========================================================== -->
+    <div class="collect-fee-card" id="collectFeeCard">
+        <div class="card-header">
+            <h3><i class="fas fa-plus-circle"></i> Collect New Fee</h3>
+            <span class="badge" style="background: var(--primary); color: white;">
+                <i class="fas fa-bolt"></i> Direct Collection
+            </span>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label><i class="fas fa-tag"></i> Fee Name</label>
+                <select class="form-select" id="newFeeName">
+                    <option value="">-- Select --</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-calendar-alt"></i> Month</label>
+                <select class="form-select" id="newMonth">
+                    <option value="January">January</option>
+                    <option value="February">February</option>
+                    <option value="March">March</option>
+                    <option value="April">April</option>
+                    <option value="May">May</option>
+                    <option value="June">June</option>
+                    <option value="July">July</option>
+                    <option value="August">August</option>
+                    <option value="September">September</option>
+                    <option value="October">October</option>
+                    <option value="November">November</option>
+                    <option value="December">December</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-calendar-day"></i> Year</label>
+                <input type="number" class="form-control" id="newYear" value="@DateTime.Now.Year" />
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-dollar-sign"></i> Amount</label>
+                <input type="text" class="form-control" id="newAmount" readonly />
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-percent"></i> Discount</label>
+                <input type="number" class="form-control" id="newDiscount" value="0" step="0.01" />
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-exclamation-triangle"></i> Fine</label>
+                <input type="number" class="form-control" id="newFine" value="0" step="0.01" />
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-credit-card"></i> Payment Method</label>
+                <select class="form-select" id="newPaymentMethod">
+                    <option value="Cash">Cash</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                    <option value="Cheque">Cheque</option>
+                    <option value="Online">Online</option>
+                    <option value="UPI">UPI</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-money-bill-wave"></i> Paid Amount</label>
+                <input type="number" class="form-control" id="newPaidAmount" value="0" step="0.01" />
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-receipt"></i> Receipt No</label>
+                <input type="text" class="form-control" id="newReceiptNo" readonly placeholder="Auto" />
+            </div>
+            <div class="form-group" style="min-width:120px; flex: 0;">
+                <label>&nbsp;</label>
+                <button type="button" class="btn-submit" id="btnCollectNewFee" onclick="collectNewFee()">
+                    <i class="fas fa-save"></i> Pay Now
+                </button>
+            </div>
+        </div>
+
+        <div class="form-row" style="margin-top:10px;">
+            <div class="form-group" style="flex: 3;">
+                <label><i class="fas fa-comment"></i> Remarks</label>
+                <input type="text" class="form-control" id="newRemarks" placeholder="Optional remarks..." />
+            </div>
+        </div>
+
+        <div id="newFeeMessage" style="margin-top:10px;"></div>
+    </div>
+
+    <!-- ===== INVOICE GRID CARD ===== -->
+    <div class="card" id="invoiceBox" style="display:none;">
+        <div class="card-header">
+            <h3><i class="fas fa-file-invoice"></i> Fee Invoices</h3>
+            <span class="badge" id="invoiceCount">0 invoices</span>
+        </div>
+
+        <div class="summary-box" id="summaryBox" style="display:none;">
+            <div class="item">
+                <div class="label"><i class="fas fa-file-invoice"></i> Total Invoices</div>
+                <div class="value" id="totalInvoices">0</div>
+            </div>
+            <div class="item">
+                <div class="label"><i class="fas fa-check-circle"></i> Total Paid</div>
+                <div class="value success" id="totalPaid">₹0.00</div>
+            </div>
+            <div class="item">
+                <div class="label"><i class="fas fa-clock"></i> Pending</div>
+                <div class="value warning" id="totalPending">0</div>
+            </div>
+            <div class="item">
+                <div class="label"><i class="fas fa-exclamation-triangle"></i> Total Due</div>
+                <div class="value danger" id="totalDue">₹0.00</div>
+            </div>
+        </div>
+
+        <div class="table-wrapper" style="margin-top:15px;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Month</th>
+                        <th>Year</th>
+                        <th>Total</th>
+                        <th>Discount</th>
+                        <th>Fine</th>
+                        <th>Net</th>
+                        <th>Paid</th>
+                        <th>Remaining</th>
+                        <th>Status</th>
+                        <th>Payment</th>
+                    </tr>
+                </thead>
+                <tbody id="invoiceData">
+                    <tr>
+                        <td colspan="11">
+                            <div class="empty-state no-invoices">
+                                <i class="fas fa-inbox"></i>
+                                <h4>No Invoices</h4>
+                                <p>Select a student to view invoices</p>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        $(document).ready(function() {
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+
+        // Auto-generate receipt no
+        generateReceiptNo();
+        setInterval(generateReceiptNo, 30000);
+
+        // Load fee amount when new fee name changes
+        $("#newFeeName").on("change", function() {
+        var classId = $("#classSelect").val();
+        var feeName = $(this).val();
+        if (classId && feeName) {
+        loadNewFeeAmount(classId, feeName);
+        } else {
+        $("#newAmount").val('');
+        $("#newPaidAmount").val(0);
+        }
+        });
+
+        // Auto-set paid amount when amount changes
+        $("#newAmount").on("change", function() {
+        var amount = parseFloat($(this).val()) || 0;
+        $("#newPaidAmount").val(amount);
+        });
+
+        $("#studentSelect").on("keypress", function(e) {
+        if (e.which === 13) {
+        e.preventDefault();
+        loadStudent();
+        }
+        });
+        });
+
+        function updateDateTime() {
+        var now = new Date();
+        var h = now.getHours(), m = String(now.getMinutes()).padStart(2,'0');
+        var ampm = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        document.getElementById('currentTime').textContent = h + ':' + m + ' ' + ampm;
+        document.getElementById('currentDate').textContent = now.toLocaleDateString('en-US', { month:'2-digit', day:'2-digit', year:'numeric' });
+        }
+
+        function generateReceiptNo() {
+        var now = new Date();
+        var ts = now.getFullYear() +
+        String(now.getMonth()+1).padStart(2,'0') +
+        String(now.getDate()).padStart(2,'0') +
+        String(now.getHours()).padStart(2,'0') +
+        String(now.getMinutes()).padStart(2,'0') +
+        String(now.getSeconds()).padStart(2,'0');
+        $('#newReceiptNo').val('RCP-' + ts + String(Math.floor(Math.random()*900)+100));
+        }
+
+        function loadFeeNames() {
+        var classId = $("#classSelect").val();
+
+        if (!classId || classId === '') {
+        $("#feeNameSelect").html('<option value="">-- Select Fee Name --</option>');
+        $("#studentSelect").html('<option value="">-- Select Student --</option>');
+        $("#feeDetailBox").removeClass('active');
+        $("#collectFeeCard").removeClass('active');
+        $("#newFeeName").html('<option value="">-- Select --</option>');
+        return;
+        }
+
+        // Main fee dropdown
+        var feeSelect = $("#feeNameSelect");
+        feeSelect.html('<option value="">Loading...</option>');
+        feeSelect.prop('disabled', true);
+
+        $.ajax({
+        url: '/FeeStructure/GetFeeNamesByClass',
+        type: 'GET',
+        data: { classId: classId },
+        success: function(data) {
+        var html = '<option value="">-- Select Fee Name --</option>';
+        var newFeeHtml = '<option value="">-- Select --</option>';
+        if (data.length === 0) {
+        html += '<option value="" disabled>No fee structure found</option>';
+        newFeeHtml += '<option value="" disabled>No fee structure found</option>';
+        } else {
+        $.each(data, function(i, fee) {
+        var feeName = fee.feeName || fee.FeeName || '';
+        var feeId = fee.feeStructureID || fee.FeeStructureID || '';
+        html += `<option value="${feeId}">${feeName}</option>`;
+        newFeeHtml += `<option value="${feeName}">${feeName}</option>`;
+        });
+        }
+        feeSelect.html(html);
+        feeSelect.prop('disabled', false);
+        $("#newFeeName").html(newFeeHtml);
+        $("#studentSelect").html('<option value="">-- Select Student --</option>');
+        $("#feeDetailBox").removeClass('active');
+        $("#collectFeeCard").removeClass('active');
+        },
+        error: function() {
+        feeSelect.html('<option value="">Error loading fees</option>');
+        feeSelect.prop('disabled', false);
+        showToast('Error loading fee names!', 'error');
+        }
+        });
+        }
+
+        function loadFeeDetails() {
+        var feeId = $("#feeNameSelect").val();
+        var classId = $("#classSelect").val();
+
+        if (!feeId || feeId === '' || !classId || classId === '') {
+        $("#feeDetailBox").removeClass('active');
+        $("#studentSelect").html('<option value="">-- Select Student --</option>');
+        return;
+        }
+
+        $.ajax({
+        url: '/FeeStructure/GetFeeDetails',
+        type: 'GET',
+        data: { feeId: feeId },
+        success: function(data) {
+        if (data) {
+        $("#detailFeeName").text(data.feeName || '-');
+        $("#detailAmount").text('₹' + (data.amount || 0).toFixed(2));
+        $("#detailFeeType").text(data.feeType || '-');
+        $("#detailSession").text(data.sessionYear || '-');
+        $("#detailDueDay").text(data.dueDay || '-');
+
+        var statusHtml = data.status ?
+        '<span class="status-badge active"><i class="fas fa-check-circle"></i> Active</span>' :
+        '<span class="status-badge inactive"><i class="fas fa-times-circle"></i> Inactive</span>';
+        $("#detailStatus").html(statusHtml);
+
+        $("#feeDetailBox").addClass('active');
+        }
+        },
+        error: function() {
+        showToast('Error loading fee details!', 'error');
+        }
+        });
+
+        var studentSelect = $("#studentSelect");
+        studentSelect.html('<option value="">Loading...</option>');
+        studentSelect.prop('disabled', true);
+
+        $.ajax({
+        url: '/FeeStructure/GetStudentsByClass',
+        type: 'GET',
+        data: { classId: classId },
+        success: function(data) {
+        var html = '<option value="">-- Select Student --</option>';
+        if (data.length === 0) {
+        html += '<option value="" disabled>No students found</option>';
+        } else {
+        $.each(data, function(i, student) {
+        html += `<option value="${student.id}">${student.name} (${student.regNo})</option>`;
+        });
+        }
+        studentSelect.html(html);
+        studentSelect.prop('disabled', false);
+        },
+        error: function() {
+        studentSelect.html('<option value="">Error loading students</option>');
+        studentSelect.prop('disabled', false);
+        showToast('Error loading students!', 'error');
+        }
+        });
+        }
+
+        function loadStudent() {
+        var studentId = $("#studentSelect").val();
+
+        if (!studentId || studentId === '') {
+        showToast('Please select a student!', 'warning');
+        return;
+        }
+
+        var loadBtn = $('.btn-primary');
+        loadBtn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Loading...');
+
+        $.ajax({
+        url: '/FeeStructure/GetStudentDetails',
+        type: 'GET',
+        data: { studentId: studentId },
+        timeout: 10000,
+        success: function(response) {
+        loadBtn.prop('disabled', false).html('<i class="fas fa-arrow-right"></i> Load');
+        console.log('GetStudentDetails response:', response);
+
+        if (response.success) {
+        var s = response.student;
+
+        var profileHtml = `
+        <div class="avatar">${s.studentPic ? `<img src="${s.studentPic}" />` : `<i class="fas fa-user-graduate"></i>`}</div>
+        <div class="info">
+        <div class="item"><div class="label">Student Name</div><div class="value">${s.name}</div></div>
+        <div class="item"><div class="label">Registration No</div><div class="value">${s.registrationNumber || 'N/A'}</div></div>
+        <div class="item"><div class="label">Roll No</div><div class="value">${s.rollNumber || 'N/A'}</div></div>
+        <div class="item"><div class="label">Class</div><div class="value">${s.className || 'N/A'}</div></div>
+        <div class="item"><div class="label">Section</div><div class="value">${s.sectionName || 'N/A'}</div></div>
+        <div class="item"><div class="label">Phone</div><div class="value">${s.phone || 'N/A'}</div></div>
+        <div class="item"><div class="label">Father\'s Name</div><div class="value">${s.fatherName || 'N/A'}</div></div>
+        <div class="item"><div class="label">Status</div><div class="value"><span class="status-badge ${s.status === 'Active' ? 'active' : 'inactive'}"><i class="fas ${s.status === 'Active' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i> ${s.status || 'N/A'}</span></div></div>
+        </div>
+        `;
+
+        $("#studentProfile").html(profileHtml);
+        $("#studentDetails").show();
+        $("#studentStatusBadge").text(s.status || 'Active').removeClass('active inactive').addClass(s.status === 'Active' ? 'active' : 'inactive');
+
+        // Show Collect New Fee card
+        $("#collectFeeCard").addClass('active');
+        generateReceiptNo();
+
+        // Load fee amount for new fee
+        var classId = $("#classSelect").val();
+        var feeName = $("#newFeeName").val();
+        if (classId && feeName) {
+        loadNewFeeAmount(classId, feeName);
+        }
+
+        loadInvoices(s.id);
+        showToast('✅ Student loaded successfully!', 'success');
+        } else {
+        showToast(response.message || 'Student not found!', 'error');
+        $("#studentDetails").hide();
+        $("#invoiceBox").hide();
+        $("#collectFeeCard").removeClass('active');
+        }
+        },
+        error: function(xhr, status) {
+        loadBtn.prop('disabled', false).html('<i class="fas fa-arrow-right"></i> Load');
+        console.error('GetStudentDetails AJAX failed:', xhr.status, xhr.responseText);
+        showToast(xhr.status === 404 ? 'API endpoint not found!' : 'Error loading student!', 'error');
+        }
+        });
+        }
+
+        function loadNewFeeAmount(classId, feeName) {
+        $.ajax({
+        url: '/FeeStructure/GetFeeAmount',
+        type: 'GET',
+        data: { classId: classId, feeName: feeName },
+        success: function(data) {
+        if (data && data.amount !== undefined) {
+        var amount = parseFloat(data.amount) || 0;
+        $("#newAmount").val(amount.toFixed(2));
+        $("#newPaidAmount").val(amount.toFixed(2));
+        } else {
+        $("#newAmount").val('');
+        $("#newPaidAmount").val(0);
+        }
+        },
+        error: function() {
+        $("#newAmount").val('');
+        $("#newPaidAmount").val(0);
+        }
+        });
+        }
+
+        function collectNewFee() {
+        var studentId = $("#studentSelect").val();
+        var feeName = $("#newFeeName").val();
+        var month = $("#newMonth").val();
+        var year = parseInt($("#newYear").val());
+        var discount = parseFloat($("#newDiscount").val()) || 0;
+        var fine = parseFloat($("#newFine").val()) || 0;
+        var paidAmount = parseFloat($("#newPaidAmount").val()) || 0;
+        var paymentMethod = $("#newPaymentMethod").val();
+        var remarks = $("#newRemarks").val();
+        var receiptNo = $("#newReceiptNo").val();
+
+        if (!studentId) { showToast('Please select a student first!', 'warning'); return; }
+        if (!feeName) { showToast('Please select a fee name!', 'warning'); return; }
+        if (!month) { showToast('Please select a month!', 'warning'); return; }
+        if (paidAmount <= 0) { showToast('Paid amount must be greater than 0!', 'warning'); return; }
+
+        var payload = {
+        studentId: parseInt(studentId),
+        feeName: feeName,
+        month: month,
+        year: year,
+        discount: discount,
+        fine: fine,
+        paidAmount: paidAmount,
+        paymentMethod: paymentMethod,
+        remarks: remarks
+        };
+
+        var btn = $('#btnCollectNewFee');
+        btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Processing...');
+
+        $.ajax({
+        url: '/FeeStructure/CollectNewFee',
+        type: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify(payload),
+        success: function(response) {
+        if (response.success) {
+        $('#newFeeMessage').html('<div class="toast-custom success"><i class="fas fa-check-circle"></i> ' + response.message + ' Receipt: <strong>' + response.receiptNo + '</strong></div>');
+        showToast('✅ ' + response.message, 'success');
+        // Reload invoices
+        var studentId = $("#studentSelect").val();
+        loadInvoices(studentId);
+        // Reset form
+        $("#newDiscount").val(0);
+        $("#newFine").val(0);
+        $("#newRemarks").val('');
+        // Keep amount and paid amount
+        var amount = parseFloat($("#newAmount").val()) || 0;
+        $("#newPaidAmount").val(amount);
+        generateReceiptNo();
+        // Auto-hide message after 5 seconds
+        setTimeout(function() {
+        $('#newFeeMessage').html('');
+        }, 5000);
+        } else {
+        $('#newFeeMessage').html('<div class="toast-custom error"><i class="fas fa-exclamation-circle"></i> ' + response.message + '</div>');
+        showToast('❌ ' + response.message, 'error');
+        }
+        },
+        error: function(xhr) {
+        var msg = 'An error occurred while processing payment.';
+        try {
+        var resp = JSON.parse(xhr.responseText);
+        if (resp.message) msg = resp.message;
+        } catch(e) {}
+        $('#newFeeMessage').html('<div class="toast-custom error"><i class="fas fa-exclamation-circle"></i> ' + msg + '</div>');
+        showToast('❌ ' + msg, 'error');
+        },
+        complete: function() {
+        btn.prop('disabled', false).html('<i class="fas fa-save"></i> Pay Now');
+        }
+        });
+        }
+
+        function loadInvoices(studentId) {
+        $.ajax({
+        url: '/FeeStructure/StudentInvoice',
+        type: 'GET',
+        data: { studentId: studentId },
+        success: function(data) {
+        console.log('StudentInvoice response:', data);
+
+        if (!Array.isArray(data)) {
+        showToast('Invoice data format not recognized (check console).', 'error');
+        $("#invoiceData").html(`
+        <tr><td colspan="11">
+        <div class="empty-state no-invoices">
+        <i class="fas fa-inbox"></i>
+        <h4>No Invoices Found</h4>
+        <p>Unexpected response from server. Check browser console.</p>
+        </div>
+        </td></tr>
+        `);
+        $("#summaryBox").hide();
+        $("#invoiceBox").show();
+        return;
+        }
+
+        var html = '';
+        var totalInvoices = data.length;
+        var totalPaid = 0;
+        var totalDue = 0;
+        var pendingCount = 0;
+
+        if (data.length === 0) {
+        html = `
+        <tr><td colspan="11">
+        <div class="empty-state no-invoices">
+        <i class="fas fa-inbox"></i>
+        <h4>No Invoices Found</h4>
+        <p>This student has no fee invoices yet.</p>
+        </div>
+        </td></tr>
+        `;
+        $("#invoiceCount").text('0 invoices');
+        $("#summaryBox").hide();
+        $("#invoiceData").html(html);
+        $("#invoiceBox").show();
+        return;
+        }
+
+        var allPaid = data.every(function(item) {
+        return parseFloat(item.remaining || 0) <= 0;
+        });
+
+        if (allPaid) {
+        html = `
+        <tr><td colspan="11">
+        <div class="empty-state all-clear">
+        <i class="fas fa-check-circle"></i>
+        <h4>All Clear!</h4>
+        <p>All fees have been paid. 🎉</p>
+        </div>
+        </td></tr>
+        `;
+        $("#invoiceCount").text('✅ All paid');
+        $("#summaryBox").hide();
+        $("#invoiceData").html(html);
+        $("#invoiceBox").show();
+        return;
+        }
+
+        $.each(data, function(i, item) {
+        var totalAmount = parseFloat(item.totalAmount || 0);
+        var discount = parseFloat(item.discount || 0);
+        var fine = parseFloat(item.fine || 0);
+        var netAmount = parseFloat(item.netAmount || 0);
+        var paid = parseFloat(item.paid || 0);
+        var remaining = parseFloat(item.remaining || 0);
+
+        var isFullyPaid = remaining <= 0;
+        var statusRaw = (item.status || (isFullyPaid ? 'Paid' : 'Pending')).toString();
+        var statusKey = statusRaw.toLowerCase();
+
+        var status = statusRaw;
+        var statusClass = 'pending', statusIcon = 'fa-clock';
+        var rowClass = '';
+
+        if (isFullyPaid || statusKey === 'paid') {
+        statusClass = 'paid';
+        statusIcon = 'fa-check-circle';
+        rowClass = 'paid-row';
+        } else if (statusKey === 'partial') {
+        statusClass = 'partial';
+        statusIcon = 'fa-hourglass-half';
+        } else if (statusKey === 'overdue') {
+        statusClass = 'overdue';
+        statusIcon = 'fa-exclamation-triangle';
+        }
+
+        if (!isFullyPaid) {
+        pendingCount++;
+        totalDue += remaining;
+        }
+        totalPaid += paid;
+
+        var monthName = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][(item.month || 1) - 1] || item.month;
+
+        var paymentHtml = '';
+        if (isFullyPaid) {
+        paymentHtml = `<span class="payment-paid"><i class="fas fa-check-circle"></i> Paid</span>`;
+        } else {
+        paymentHtml = `
+        <div class="payment-form">
+        <input type="hidden" name="invoiceID" value="${item.invoiceID}" />
+        <div class="form-group">
+        <input type="number" name="amountPaid" class="form-control" placeholder="Amount" max="${remaining}" step="0.01" />
+        </div>
+        <div class="form-group">
+        <select name="paymentMethod" class="form-select">
+        <option value="Cash">Cash</option>
+        <option value="Bank">Bank</option>
+        <option value="Online">Online</option>
+        <option value="Cheque">Cheque</option>
+        <option value="UPI">UPI</option>
+        </select>
+        </div>
+        <div class="form-group">
+        <input type="text" name="receiptNo" class="form-control" placeholder="Receipt No" />
+        </div>
+        <button type="button" class="btn-pay" onclick="savePayment(${item.invoiceID}, this)">
+        <i class="fas fa-save"></i> Pay
+        </button>
+        </div>
+        `;
+        }
+
+        html += `
+        <tr class="${rowClass}">
+        <td>${i+1}</td>
+        <td>${monthName}</td>
+        <td>${item.year}</td>
+        <td><strong>₹${totalAmount.toFixed(2)}</strong></td>
+        <td>₹${discount.toFixed(2)}</td>
+        <td>₹${fine.toFixed(2)}</td>
+        <td>₹${netAmount.toFixed(2)}</td>
+        <td>₹${paid.toFixed(2)}</td>
+        <td>
+        <strong style="color:${remaining > 0 ? 'var(--danger)' : 'var(--success)'}">
+        ₹${remaining.toFixed(2)}
+        </strong>
+        </td>
+        <td>
+        <span class="status-badge ${statusClass}">
+        <i class="fas ${statusIcon}"></i> ${status}
+        </span>
+        </td>
+        <td>${paymentHtml}</td>
+        </tr>
+        `;
+        });
+
+        $("#totalInvoices").text(totalInvoices);
+        $("#totalPaid").text('₹' + totalPaid.toFixed(2));
+        $("#totalPending").text(pendingCount);
+        $("#totalDue").text('₹' + totalDue.toFixed(2));
+        $("#summaryBox").show();
+        $("#invoiceCount").text(pendingCount + ' pending | Total Due: ₹' + totalDue.toFixed(2));
+
+        $("#invoiceData").html(html);
+        $("#invoiceBox").show();
+        },
+        error: function(xhr, status, err) {
+        console.error('StudentInvoice AJAX failed:', xhr.status, xhr.responseText, err);
+        showToast('Error loading invoices! (' + (xhr.status || 'network') + ')', 'error');
+        }
+        });
+        }
+
+        function savePayment(invoiceID, btn) {
+        var row = $(btn).closest('tr');
+        var amount = row.find('input[name="amountPaid"]').val();
+        var method = row.find('select[name="paymentMethod"]').val();
+        var receipt = row.find('input[name="receiptNo"]').val();
+
+        if (!amount || parseFloat(amount) <= 0) {
+        showToast('Please enter a valid amount!', 'error');
+        return;
+        }
+
+        if (!receipt || receipt.trim() === '') {
+        showToast('Please enter a receipt number!', 'error');
+        return;
+        }
+
+        var maxAmount = parseFloat(row.find('input[name="amountPaid"]').attr('max'));
+        if (parseFloat(amount) > maxAmount) {
+        showToast('Amount cannot exceed remaining balance!', 'error');
+        return;
+        }
+
+        $(btn).prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i>');
+
+        $.ajax({
+        url: '/FeeStructure/SavePayment',
+        type: 'POST',
+        data: {
+        invoiceID: invoiceID,
+        amountPaid: parseFloat(amount),
+        paymentMethod: method,
+        receiptNo: receipt.trim(),
+        remarks: ''
+        },
+        success: function(response) {
+        if (response.success) {
+        showToast(response.message || '✅ Payment saved successfully!', 'success');
+        var studentId = $("#studentSelect").val();
+        loadInvoices(studentId);
+        if (response.paymentId) {
+        window.open('/FeeStructure/Receipt/' + response.paymentId, '_blank');
+        }
+        } else {
+        showToast(response.message || '❌ Payment failed!', 'error');
+        $(btn).prop('disabled', false).html('<i class="fas fa-save"></i> Pay');
+        }
+        },
+        error: function(xhr) {
+        var msg = 'Something went wrong!';
+        try {
+        var res = JSON.parse(xhr.responseText);
+        if (res.message) msg = res.message;
+        } catch(e) {}
+        showToast(msg, 'error');
+        $(btn).prop('disabled', false).html('<i class="fas fa-save"></i> Pay');
+        }
+        });
+        }
+
+        function showToast(message, type = 'success') {
+        var container = document.getElementById('toastContainer');
+        var toast = document.createElement('div');
+        var icon = type === 'error' ? 'fa-exclamation-circle' : type === 'warning' ? 'fa-exclamation-triangle' : 'fa-check-circle';
+        toast.className = 'toast-custom ' + type;
+        toast.innerHTML = '<i class="fas ' + icon + '"></i> ' + message;
+        container.appendChild(toast);
+        setTimeout(function() {
+        toast.style.animation = 'slideOutRight 0.4s ease';
+        setTimeout(function() { toast.remove(); }, 400);
+        }, 4000);
+        toast.addEventListener('click', function() {
+        toast.style.animation = 'slideOutRight 0.3s ease';
+        setTimeout(function() { toast.remove(); }, 300);
+        });
+        }
+    </script>
+</body>
+</html>

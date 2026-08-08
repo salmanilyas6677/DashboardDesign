@@ -1,0 +1,391 @@
+﻿@model IEnumerable<DashboardDesign.Models.AddClassModel>
+
+@{
+    ViewData["Title"] = "All Classes";
+    // Layout = Context.Request.Headers["X-Requested-With"] == "XMLHttpRequest" ? null : "_Layout";
+    Layout = null;
+
+}
+
+<style>
+    .content-wrapper {
+        padding: 0;
+        background-color: #f4f6f9;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .content-header {
+        margin-bottom: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .page-title {
+        font-size: 19px;
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 2px;
+        letter-spacing: -0.2px;
+    }
+
+    .page-subtitle {
+        font-size: 13px;
+        color: #8a94a6;
+        margin-bottom: 0;
+    }
+
+    .btn-primary {
+        background-color: #3b7ddd;
+        border-color: #3b7ddd;
+        font-size: 13.5px;
+        font-weight: 600;
+        padding: 8px 16px;
+        border-radius: 8px;
+    }
+
+        .btn-primary:hover {
+            background-color: #2f66b8;
+            border-color: #2f66b8;
+        }
+
+    .table-card {
+        background: #ffffff;
+        border: 1px solid #e8ebf0;
+        border-radius: 10px;
+        padding: 16px 18px;
+        box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04);
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .filter-bar {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+        padding-bottom: 14px;
+        border-bottom: 1px solid #eef1f5;
+    }
+
+        .filter-bar .form-control {
+            border: 1px solid #e1e5eb;
+            border-radius: 7px;
+            padding: 7px 12px;
+            font-size: 13.5px;
+            background-color: #fafbfc;
+            height: 36px;
+        }
+
+            .filter-bar .form-control:focus {
+                border-color: #3b7ddd;
+                background-color: #ffffff;
+                box-shadow: 0 0 0 3px rgba(59, 125, 221, 0.12);
+            }
+
+    .search-wrap {
+        position: relative;
+        min-width: 240px;
+        flex: 1;
+    }
+
+        .search-wrap i.fa-search {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #b0b7c3;
+            font-size: 13px;
+        }
+
+        .search-wrap .clear-search-btn {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #b0b7c3;
+            font-size: 13px;
+            cursor: pointer;
+            padding: 4px 6px;
+        }
+
+            .search-wrap .clear-search-btn:hover {
+                color: #6b7280;
+            }
+
+    #searchInput {
+        padding-left: 32px !important;
+        padding-right: 30px !important;
+        width: 100%;
+    }
+
+    mark {
+        background-color: #fff3b0;
+        color: inherit;
+        padding: 0 2px;
+        border-radius: 2px;
+    }
+
+    .table-responsive {
+        max-height: 560px;
+        overflow-y: auto;
+        border-radius: 8px;
+    }
+
+    .classes-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+        .classes-table thead th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background-color: #f7f9fc;
+            color: #5b6473;
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 10px 12px;
+            border-bottom: 1px solid #e5e8ee;
+            white-space: nowrap;
+        }
+
+        .classes-table tbody td {
+            padding: 9px 12px;
+            font-size: 13.5px;
+            color: #2c3e50;
+            border-bottom: 1px solid #f1f3f7;
+            vertical-align: middle;
+        }
+
+        .classes-table tbody tr:hover {
+            background-color: #f8fafd;
+        }
+
+        .classes-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+    .action-btn {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        margin-right: 4px;
+        font-size: 12.5px;
+    }
+
+        .action-btn.edit {
+            background-color: #e8f0fe;
+            color: #3b7ddd;
+        }
+
+        .action-btn.delete {
+            background-color: #fdecea;
+            color: #dc3545;
+        }
+
+        .action-btn:hover {
+            opacity: 0.75;
+        }
+
+    .empty-state {
+        text-align: center;
+        padding: 50px 20px;
+        color: #8492a6;
+    }
+
+        .empty-state i {
+            font-size: 34px;
+            margin-bottom: 10px;
+            color: #d3d9e3;
+        }
+
+        .empty-state p {
+            font-size: 13.5px;
+            margin: 0;
+        }
+
+    .toast-container {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 9999;
+    }
+
+    .toast-custom {
+        background: #28a745;
+        color: white;
+        padding: 12px 20px;
+        border-radius: 8px;
+        font-size: 13.5px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        margin-bottom: 10px;
+        animation: slideIn 0.3s ease;
+    }
+
+        .toast-custom.error {
+            background: #dc3545;
+        }
+
+    @@keyframes slideIn {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+</style>
+
+<div class="content-wrapper">
+
+    <div class="content-header">
+        <div>
+            <h4 class="page-title">All Classes</h4>
+            <p class="page-subtitle" id="resultCount" data-total="@Model.Count()">@Model.Count() class(es) registered</p>
+        </div>
+        <a asp-controller="Class" asp-action="AddClass" class="btn btn-primary px-4">
+            <i class="fas fa-plus me-1"></i> Add Class
+        </a>
+    </div>
+
+    <div class="table-card">
+
+        <div class="filter-bar">
+            <div class="search-wrap">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" class="form-control" placeholder="Search class id or name... (press /)" autocomplete="off">
+                <button type="button" id="clearSearch" class="clear-search-btn" style="display:none;" title="Clear search">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="classes-table" id="classesTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Class Name</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var cls in Model)
+                        {
+                            var searchBlob = $"{cls.AcID} {cls.AcName}".ToLower();
+                            <tr class="data-row" data-search="@searchBlob">
+                                <td>@cls.AcID</td>
+                                <td>@cls.AcName</td>
+                                <td>
+                                    <a asp-controller="Class" asp-action="EditClass" asp-route-id="@cls.AcID" class="action-btn edit" title="Edit">
+                                        <i class="fas fa-pen"></i>
+                                    </a>
+                                    <button type="button" class="action-btn delete" title="Delete"
+                                            onclick="confirmDelete(@cls.AcID, '@cls.AcName')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="empty-state" id="noResults" style="display:none;">
+                <i class="fas fa-search"></i>
+                <p>No classes match <strong id="noResultsTerm"></strong>.</p>
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+                <i class="fas fa-school"></i>
+                <p>No classes found. Click "Add Class" to register your first class.</p>
+            </div>
+        }
+
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm Delete</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete <strong id="deleteClassName"></strong>? This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cancel</button>
+                <form id="deleteForm" asp-controller="Class" asp-action="DeleteClass" method="post">
+                    <input type="hidden" id="deleteClassId" name="id" value="">
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+    function showToast(message, isError = false) {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = 'toast-custom' + (isError ? ' error' : '');
+        toast.innerHTML = '<i class="fas ' + (isError ? 'fa-exclamation-circle' : 'fa-check-circle') + ' me-2"></i> ' + message;
+        container.appendChild(toast);
+
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            toast.style.transition = 'opacity 0.5s';
+            setTimeout(() => toast.remove(), 500);
+        }, 3000);
+    }
+
+    function confirmDelete(id, name) {
+        document.getElementById('deleteClassId').value = id;
+        document.getElementById('deleteClassName').textContent = name;
+        var modal = new bootstrap.Modal(document.getElementById('deleteModal'));
+        modal.show();
+    }
+
+    $(document).ready(function () {
+        initSmartSearch({ itemLabel: 'class(es)' });
+    });
+</script>
+
+@if (TempData["Success"] != null)
+{
+    <script>
+        showToast('@Html.Raw(TempData["Success"])');
+    </script>
+}
+
+@if (TempData["Error"] != null)
+{
+    <script>
+        showToast('@Html.Raw(TempData["Error"])', true);
+    </script>
+}

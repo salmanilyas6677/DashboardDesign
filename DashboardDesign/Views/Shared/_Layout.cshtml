@@ -1,0 +1,344 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - My App</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h3>My App</h3>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li class="@(ViewContext.RouteData.Values["controller"].ToString() == "Home" ? "active" : "")">
+                <a asp-controller="Home" asp-action="Index" class="ajax-link"><i class="fas fa-th-large"></i> Dashboard</a>
+            </li>
+
+            <!-- Student Dropdown -->
+            <li class="has-submenu">
+                <a href="javascript:void(0)" class="submenu-toggle">
+                    <i class="fas fa-graduation-cap"></i> Student <span class="arrow">▼</span>
+                </a>
+                <ul class="submenu">
+                    <li>
+                        <a asp-controller="Student" asp-action="AddStudent" class="ajax-link">
+                            <i class="fas fa-user-plus"></i> Add Student
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Student" asp-action="AllStudent" class="ajax-link">
+                            <i class="fas fa-user-plus"></i> All Student
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Student" asp-action="StudentReport" class="ajax-link">
+                            <i class="fas fa-chart-bar"></i> Student Report
+                        </a>
+                    </li>
+
+                    <li>
+                        <a asp-controller="CardDesigner" asp-action="Index" class="ajax-link">
+                            <i class="fas fa-user-plus"></i> Student Card
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- ParentsManagement Dropdown -->
+            <li class="has-submenu">
+                <a href="javascript:void(0)" class="submenu-toggle">
+                    <i class="fas fa-user-friends"></i> Parents Management <span class="arrow">▼</span>
+                </a>
+                <ul class="submenu">
+                    <li>
+                        <a asp-controller="Class" asp-action="AddParents" class="ajax-link">
+                            <i class="fas fa-user-plus"></i> Add Parents
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Class" asp-action="AllParents" class="ajax-link">
+                            <i class="fas fa-list"></i> All Parents
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Class" asp-action="ParentsReports" class="ajax-link">
+                            <i class="fas fa-chart-bar"></i> Parents Reports
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- Teacher Dropdown -->
+            <li class="has-submenu">
+                <a href="javascript:void(0)" class="submenu-toggle">
+                    <i class="fas fa-chalkboard-teacher"></i> Teacher <span class="arrow">▼</span>
+                </a>
+                <ul class="submenu">
+                    <li>
+                        <a asp-controller="Teacher" asp-action="AddTeacher" class="ajax-link">
+                            <i class="fas fa-user-plus"></i> Add Teacher
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Teacher" asp-action="AllTeacher" class="ajax-link">
+                            <i class="fas fa-list"></i> All Teacher
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Teacher" asp-action="LiveClassMonitor" class="ajax-link">
+                            <i class="fas fa-chart-bar"></i> Live Class Monitor
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- Class Dropdown -->
+            <li class="has-submenu">
+                <a href="javascript:void(0)" class="submenu-toggle">
+                    <i class="fas fa-school"></i> Class <span class="arrow">▼</span>
+                </a>
+                <ul class="submenu">
+                    <li>              
+                        <a asp-controller="Class" asp-action="AddClass" class="ajax-link">
+                            <i class="fas fa-user-plus"></i> Add New Class
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Class" asp-action="AssignClassTeacher" class="ajax-link">
+                            <i class="fas fa-user-tie"></i> Assign Class Teacher
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Class" asp-action="AllClass" class="ajax-link">
+                            <i class="fas fa-user-plus"></i> All Class
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- Attendance Dropdown -->
+            <li class="has-submenu">
+                <a href="javascript:void(0)" class="submenu-toggle">
+                    <i class="fas fa-calendar-check"></i> Attendance <span class="arrow">▼</span>
+                </a>
+                <ul class="submenu">
+                    <li>
+                        <a asp-controller="Attendance" asp-action="Attendance" class="ajax-link">
+                            <i class="fas fa-calendar-check"></i> Attendance
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Class" asp-action="TeacherAttendance" class="ajax-link">
+                            <i class="fas fa-chalkboard-teacher"></i> Teacher Attendance
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Attendance" asp-action="AttendanceReport" class="ajax-link">
+                            <i class="fas fa-chalkboard-teacher"></i> Attendance Report
+                        </a>
+                    </li>
+
+                    <li>
+                        <a asp-controller="Attendance" asp-action="AttendanceSummary" class="ajax-link">
+                            <i class="fas fa-chalkboard-teacher"></i> Attendance Summary
+                        </a>
+                    </li>
+
+                    <li>
+                        <a asp-controller="Attendance" asp-action="StudentAttendanceReport" class="ajax-link">
+                            <i class="fas fa-chalkboard-teacher"></i> Student Attendance Report
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- Section Dropdown -->
+            <li class="has-submenu">
+                <a href="javascript:void(0)" class="submenu-toggle">
+                    <i class="fas fa-layer-group"></i> Section <span class="arrow">▼</span>
+                </a>
+                <ul class="submenu">
+                    <li>
+                        <a asp-controller="Section" asp-action="AddSection" class="ajax-link">
+                            <i class="fas fa-plus-circle"></i> Add Section
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Section" asp-action="AllSection" class="ajax-link">
+                            <i class="fas fa-list"></i> All Section
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- Room Dropdown -->
+            <li class="has-submenu">
+                <a href="javascript:void(0)" class="submenu-toggle">
+                    <i class="fas fa-layer-group"></i> Room <span class="arrow">▼</span>
+                </a>
+                <ul class="submenu">
+                    <li>
+                        <a asp-controller="Room" asp-action="AddRoom" class="ajax-link">
+                            <i class="fas fa-plus-circle"></i> Add Room
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Room" asp-action="AllRoom" class="ajax-link">
+                            <i class="fas fa-list"></i> All Room
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+
+
+            <!-- Subject Dropdown -->
+            <li class="has-submenu">
+                <a href="javascript:void(0)" class="submenu-toggle">
+                    <i class="fas fa-book"></i> Subject <span class="arrow">▼</span>
+                </a>
+                <ul class="submenu">
+                    <li>
+                        <a asp-controller="Subject" asp-action="AddSubject" class="ajax-link">
+                            <i class="fas fa-user-plus"></i> Add Subject
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Subject" asp-action="AllSubject" class="ajax-link">
+                            <i class="fas fa-list"></i> All Subject
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- Book Dropdown -->
+            <li class="has-submenu">
+                <a href="javascript:void(0)" class="submenu-toggle">
+                    <i class="fas fa-book-open"></i> Books <span class="arrow">▼</span>
+                </a>
+                <ul class="submenu">
+                    <li>
+                        <a asp-controller="Class" asp-action="Issuebook" class="ajax-link">
+                            <i class="fas fa-book-reader"></i> Issue Book
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Class" asp-action="ReturnBook" class="ajax-link">
+                            <i class="fas fa-undo-alt"></i> Return Book
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- FeeManagement Dropdown -->
+            <li class="has-submenu">
+                <a href="javascript:void(0)" class="submenu-toggle">
+                    <i class="fas fa-money-check-alt"></i> Fee Management <span class="arrow">▼</span>
+                </a>
+                <ul class="submenu">
+                    <li>
+                        <a asp-controller="FeeStructure" asp-action="Index" class="ajax-link">
+                            <i class="fas fa-sitemap"></i> Fee Structure
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="FeeStructure" asp-action="Collection" class="ajax-link">
+                            <i class="fas fa-calendar-check"></i> Fees Collection
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Class" asp-action="PendingFees" class="ajax-link">
+                            <i class="fas fa-exclamation-circle"></i> Pending Fees
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Class" asp-action="FeeReports" class="ajax-link">
+                            <i class="fas fa-chart-bar"></i> Fee Reports
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- TimeTableManagement Dropdown -->
+            <li class="has-submenu">
+                <a href="javascript:void(0)" class="submenu-toggle">
+                    <i class="fas fa-calendar-alt"></i> Time Table Management <span class="arrow">▼</span>
+                </a>
+                <ul class="submenu">
+                    <li>
+                        <a asp-controller="Class" asp-action="CreateTimeTable" class="ajax-link">
+                            <i class="fas fa-plus-circle"></i> Create Time Table
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Class" asp-action="AssignTeacher" class="ajax-link">
+                            <i class="fas fa-user-tie"></i> Assign Teachers
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Class" asp-action="ClassSchedule" class="ajax-link">
+                            <i class="fas fa-clock"></i> Class Schedule
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- ExaminationManagement Dropdown -->
+            <li class="has-submenu">
+                <a href="javascript:void(0)" class="submenu-toggle">
+                    <i class="fas fa-file-alt"></i> Examination Management <span class="arrow">▼</span>
+                </a>
+                <ul class="submenu">
+                    <li>
+                        <a asp-controller="Class" asp-action="CreateExam" class="ajax-link">
+                            <i class="fas fa-plus-circle"></i> Create Exams
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Class" asp-action="MarksEntry" class="ajax-link">
+                            <i class="fas fa-edit"></i> Marks Entry
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Class" asp-action="ResultGeneration" class="ajax-link">
+                            <i class="fas fa-award"></i> Result Generation
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+        </ul>
+    </div>
+
+    <!-- Top Header -->
+    <div class="top-header">
+        <h1><i class="fas fa-school"></i> School Management System</h1>
+        <div class="header-user">
+            <i class="fas fa-user-circle"></i>
+            <span>Admin</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        @RenderBody()
+    </div>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/smart-search.js" asp-append-version="true"></script>
+    <script src="~/js/smart-form.js" asp-append-version="true"></script>
+
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>
